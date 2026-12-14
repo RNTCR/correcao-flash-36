@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#374151">
+<title>Correção Flash Simulados • v1.0 (36Q • Blocos Editáveis, TRI & Auditoria)</title>
+<style>
+  :root {
+    --gray-dark: #1f2937;
+    --gray-mid: #374151;
+    --gray-soft: #f3f4f6;
+    --pink: #db2777;
+    --pink-bright: #ec4899;
+    --pink-dark: #be185d;
+    --pink-soft: #fdf2f8;
+    --pink-border: #fbcfe8;
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --border-neutral: #d1d5db;
+    --text: #111827;
+    --muted: #4b5563;
+    --emerald: #059669;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --rose: #dc2626;
+    --rose-bg: #fef2f2;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0 0 92px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+  }
+  button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+  button { cursor: pointer; }
+  .ico { width: 17px; height: 17px; vertical-align: -3px; flex-shrink: 0; }
+  .ico-lg { width: 22px; height: 22px; }
+
+  /* Topbar Cinza & Rosa */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: linear-gradient(135deg, #111827 0%, #374151 55%, #9d174d 100%);
+    color: #fff;
+    padding: 11px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 3px 14px rgba(17, 24, 39, 0.28);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo-badge {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, #f472b6, #db2777);
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  }
+  .brand-text h1 { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.01em; }
+  .brand-text p { margin: 0; font-size: 11px; color: #fce7f3; font-weight: 600; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ver-pill {
+    border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800;
+    background: rgba(236, 72, 153, 0.28); color: #fdf2f8; border: 1px solid rgba(251, 207, 232, 0.45);
+  }
+  .help-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(251, 207, 232, 0.45); background: rgba(255,255,255,0.1); color: #fff;
+    font-weight: 800; font-size: 13px;
+  }
+
+  /* Layout */
+  .container { max-width: 740px; margin: 0 auto; padding: 12px; }
+  .banner-warn {
+    background: var(--amber-bg); border: 1px solid #fde68a; color: #92400e;
+    border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; display: none;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-neutral);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(17, 24, 39, 0.05);
+  }
+  .card-accent {
+    border: 1.5px solid #f472b6;
+    background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 34%);
+  }
+  .eyebrow {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--pink); margin-bottom: 3px;
+  }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--gray-dark); }
+  .card-desc { margin: 0 0 10px 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.08s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--pink); color: #fff; }
+  .btn-gray { background: var(--gray-dark); color: #fff; }
+  .btn-pink-dark { background: var(--pink-dark); color: #fff; font-weight: 800; }
+  .btn-outline { background: #fff; color: var(--gray-dark); border: 1.5px solid var(--pink-border); }
+  .btn-soft { background: var(--pink-soft); color: var(--pink-dark); border: 1px solid var(--pink-border); }
+  .btn-danger { background: var(--rose-bg); color: var(--rose); border: 1px solid #fecaca; }
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+  .btn-block { width: 100%; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Flexible Discipline Block Builder (36Q) */
+  .disc-builder-row {
+    display: grid;
+    grid-template-columns: 64px 56px 1fr 94px 32px;
+    gap: 5px;
+    align-items: center;
+    padding: 7px;
+    border-radius: 10px;
+    border: 1px solid var(--pink-border);
+    background: #f9fafb;
+    margin-bottom: 6px;
+  }
+  .q-range-pill {
+    font-size: 10.5px; font-weight: 800; color: var(--gray-dark);
+    background: #fce7f3; border: 1px solid #fbcfe8;
+    padding: 6px 3px; border-radius: 7px; text-align: center;
+  }
+  .qty-stepper {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 1.5px solid var(--pink-border); border-radius: 8px;
+    padding: 2px;
+  }
+  .qty-btn {
+    width: 26px; height: 28px; border: none; border-radius: 6px;
+    background: var(--pink-soft); color: var(--pink-dark);
+    font-weight: 900; font-size: 15px; padding: 0;
+  }
+  .qty-btn:active { background: var(--pink); color: #fff; }
+  .qty-val { font-size: 12.5px; font-weight: 900; color: var(--gray-dark); min-width: 22px; text-align: center; }
+  .del-row-btn {
+    width: 30px; height: 32px; border-radius: 8px; border: 1px solid #fecaca;
+    background: #fef2f2; color: #dc2626; font-weight: 800; font-size: 13px; padding: 0;
+  }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    background: #e5e7eb; padding: 4px; border-radius: 12px; gap: 4px; margin-bottom: 12px;
+  }
+  .mode-tab {
+    border: none; background: transparent; color: var(--gray-mid);
+    font-size: 12px; font-weight: 800; padding: 8px 4px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .mode-tab.active {
+    background: #ffffff; color: var(--pink); box-shadow: 0 1px 4px rgba(17, 24, 39, 0.14);
+  }
+
+  /* Inputs */
+  input[type="text"], select, textarea {
+    width: 100%; border: 1.5px solid #d1d5db; border-radius: 10px;
+    padding: 8px 10px; font-size: 13px; background: #fff; color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pink); }
+  label.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--gray-mid); margin-bottom: 4px; }
+
+  /* Answer Key Grid */
+  .disc-group { border: 1px solid var(--pink-border); border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #f9fafb; }
+  .disc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .disc-name { font-size: 13px; font-weight: 800; color: var(--gray-dark); }
+  .disc-tag { font-size: 11px; font-weight: 700; color: var(--pink-dark); background: #fce7f3; padding: 2px 8px; border-radius: 999px; }
+  .q-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-top: 1px dashed #e5e7eb; gap: 6px; }
+  .q-row:first-of-type { border-top: none; }
+  .q-num { font-weight: 800; font-size: 13px; color: var(--gray-dark); width: 54px; flex-shrink: 0; }
+  .opt-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .opt-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid #d1d5db; background: #fff;
+    font-weight: 800; font-size: 12px; color: var(--gray-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-btn.anul-btn {
+    width: auto; border-radius: 999px; padding: 0 9px; font-size: 10.5px;
+    border-color: #fcd34d; color: #92400e; background: #fffbeb;
+  }
+  .opt-btn.selected { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 2px 6px rgba(219,39,119,0.3); }
+  .opt-btn.selected-anul { background: #d97706; border-color: #d97706; color: #fff; }
+
+  /* Live Camera Scanner */
+  .live-scanner-box {
+    display: none; position: relative; background: #111827;
+    border-radius: 12px; overflow: hidden; margin-top: 10px;
+    border: 2px solid var(--pink-bright);
+  }
+  .live-scanner-box video { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+  .scanner-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 12px;
+  }
+  .scanner-hud-top {
+    background: rgba(17, 24, 39, 0.88); color: #fce7f3;
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; text-align: center;
+  }
+  .scanner-frame {
+    flex: 1; margin: 10px 14px; border: 2px dashed rgba(244, 114, 182, 0.9);
+    border-radius: 10px; position: relative;
+  }
+  .corner-mark { position: absolute; width: 22px; height: 22px; border: 4px solid #f472b6; }
+  .c-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+  .c-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+  .c-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+  .c-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+  .scanner-controls { display: flex; gap: 8px; padding: 8px; background: var(--gray-dark); }
+
+  /* Quick Keypad (36Q) */
+  .keypad-box { background: #f9fafb; border: 1.5px solid var(--pink-border); border-radius: 12px; padding: 12px; }
+  .strip-grid-36 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 10px 0 12px 0; }
+  .strip-cell {
+    border: 1.5px solid #d1d5db; border-radius: 7px; padding: 4px 2px;
+    text-align: center; background: #fff; cursor: pointer;
+  }
+  .strip-cell.inactive-cell { background: #e5e7eb; border-color: #d1d5db; opacity: 0.45; cursor: default; }
+  .strip-cell.cursor { border-color: var(--pink); background: #fce7f3; box-shadow: 0 0 0 2px rgba(219,39,119,0.25); }
+  .strip-cell.ok { border-color: #34d399; background: #ecfdf5; }
+  .strip-cell.err { border-color: #fca5a5; background: #fef2f2; }
+  .strip-cell .q-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); display: block; }
+  .strip-cell .q-val { font-size: 13px; font-weight: 900; color: var(--gray-dark); }
+  .keypad-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .key-btn {
+    height: 46px; border-radius: 10px; border: 1.5px solid var(--pink-border);
+    background: #fff; font-size: 16px; font-weight: 900; color: var(--gray-dark);
+  }
+  .key-btn:active { background: var(--pink); color: #fff; border-color: var(--pink); }
+  .key-btn.blank-key { font-size: 10.5px; font-weight: 800; color: var(--pink-dark); background: var(--pink-soft); }
+
+  /* OMR Preview */
+  .omr-preview-wrap {
+    margin-top: 10px; background: var(--gray-dark); border-radius: 10px; padding: 8px;
+    display: none; text-align: center;
+  }
+  .omr-preview-wrap canvas { max-width: 100%; max-height: 320px; border-radius: 6px; cursor: crosshair; }
+  .omr-legend { color: #fbcfe8; font-size: 11px; margin-top: 4px; }
+
+  /* Stats & Student List */
+  .stat-card { background: #fff; border: 1px solid var(--pink-border); border-radius: 12px; padding: 10px; text-align: center; }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .stat-val { font-size: 20px; font-weight: 900; color: var(--gray-dark); margin-top: 2px; }
+  .student-item {
+    border: 1px solid var(--border-neutral); border-radius: 12px; padding: 11px 12px;
+    margin-bottom: 8px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .student-item.has-alert { border-left: 4px solid var(--pink); }
+  .student-name { font-weight: 800; font-size: 14px; color: var(--gray-dark); }
+  .student-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .grade-pill { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: var(--gray-dark); border: 1px solid #e5e7eb; }
+  .grade-pill.pass { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .grade-pill.fail { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+  .grade-pill.max { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+  .photo-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: #fce7f3; color: var(--pink-dark); }
+
+  /* Cheat / Similarity Detector */
+  .cheat-pair-card {
+    border: 1.5px solid #fda4af; background: #fff1f2; border-radius: 12px;
+    padding: 11px 12px; margin-bottom: 9px;
+  }
+  .cheat-pair-card.warn-med {
+    border-color: #fcd34d; background: #fffbeb;
+  }
+  .xray-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px;
+  }
+  .xray-cell {
+    border-radius: 6px; padding: 4px 2px; text-align: center; font-size: 10px;
+    border: 1px solid #d1d5db; background: #fff;
+  }
+  .xray-cell.same-err { background: #fee2e2; border-color: #ef4444; color: #991b1b; font-weight: 800; }
+  .xray-cell.same-ok { background: #dcfce7; border-color: #22c55e; color: #166534; }
+  .xray-cell.diff { background: #f3f4f6; color: #6b7280; }
+
+  /* Messages */
+  .msg-box { border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; display: none; }
+  .msg-ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b; }
+  .msg-err { background: var(--rose-bg); border: 1px solid #fecaca; color: #991b1b; }
+  .msg-info { background: var(--pink-soft); border: 1px solid var(--pink-border); color: var(--gray-dark); }
+
+  /* Footer */
+  .app-footer {
+    text-align: center; padding: 14px 12px 6px 12px;
+    font-size: 11.5px; font-weight: 700; color: var(--gray-mid);
+  }
+
+  /* Bottom Nav */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--pink-border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px;
+    box-shadow: 0 -2px 10px rgba(17, 24, 39, 0.08);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 700; padding: 5px 2px; border-radius: 8px;
+  }
+  .nav-btn.active { color: var(--pink); background: var(--pink-soft); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(17, 24, 39, 0.74);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    background: #fff; width: 100%; max-width: 700px; max-height: 90vh;
+    overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px;
+  }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.data-table th, table.data-table td { border-bottom: 1px solid #e5e7eb; padding: 7px 6px; text-align: left; }
+  table.data-table th { background: #fce7f3; font-weight: 800; color: var(--gray-dark); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-badge">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>Correção Flash Simulados</h1>
+      <p id="topSubtitle">36 Questões • 12 Componentes ENEM (Grade 3×12)</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="ver-pill">36Q • v1.0</span>
+    <button type="button" class="help-btn" onclick="openHelpModal()" title="Ajuda e Regras">?</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="banner-warn" id="contentUriBanner">
+    <strong>Aviso de abertura local (<code>content://</code>):</strong> Para liberar a <strong>Câmera ao Vivo</strong> e manter fotos e notas salvas permanentemente, hospede este arquivo no GitHub Pages (HTTPS). Enquanto isso, exporte sua planilha Excel ou Backup JSON antes de fechar.
+  </div>
+
+  <!-- ==================== ABA 1: CONFIG ==================== -->
+  <section id="tab-config" class="tab-panel active">
+    <div class="card card-accent">
+      <div class="eyebrow">ESTRUTURA FLEXÍVEL DO SIMULADO • ATÉ 36 QUESTÕES</div>
+      <div class="card-header">
+        <h2 class="card-title">Blocos Editáveis por Disciplina</h2>
+        <span class="disc-tag" id="totalQBadge">36 / 36 Questões</span>
+      </div>
+      <p class="card-desc">Aumente ou diminua a quantidade de questões de qualquer disciplina, adicione ou remova matérias (até o limite físico de <strong>36 posições</strong> da grade 3×12) e gere o cartão-resposta PDF já sincronizado com a sua distribuição.</p>
+      <div id="disciplinesBuilderList"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-top:8px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="addDisciplineBlock()">+ Adicionar Matéria</button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetPresetEnem12()">Padrão ENEM (12×3)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetPreset4Areas()">4 Áreas (4×9)</button>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--pink-border);">
+        <button type="button" class="btn btn-gray btn-block btn-sm" onclick="printSynchronizedCard()">Gerar / Imprimir Cartão-Resposta Sincronizado (2 por Folha A4)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">ETAPA 1 • GABARITO DO SIMULADO</div>
+      <div class="card-header">
+        <h2 class="card-title">Gabarito Oficial (<span id="keyTitleCount">36</span>Q)</h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillExampleKey()">Exemplo</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearKey()">Limpar</button>
+        </div>
+      </div>
+      <p class="card-desc">Toque na alternativa correta (A–E) ou ANUL. As questões são agrupadas automaticamente conforme os blocos configurados acima.</p>
+      <div id="keyGridContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">ETAPA 2 • CHAMADA DA TURMA</div>
+      <div class="card-header">
+        <h2 class="card-title">Lista de Estudantes</h2>
+        <span class="disc-tag" id="studentCountBadge">0 alunos</span>
+      </div>
+      <p class="card-desc">Cole os nomes (um por linha) na mesma ordem da pilha de cartões-resposta do simulado.</p>
+      <label class="field-label" for="classTitleInput">Identificação do Simulado / Turma</label>
+      <input type="text" id="classTitleInput" placeholder="Ex.: 1º Simulado ENEM — 3ª Série EM" style="margin-bottom:10px;" onchange="saveMeta()">
+      <label class="field-label" for="studentsTextarea">Estudantes (um por linha)</label>
+      <textarea id="studentsTextarea" rows="6" placeholder="01 - Ana Clara Silva&#10;02 - Bruno Henrique Souza&#10;03 - Carlos Eduardo Lima"></textarea>
+      <div class="grid-2" style="margin-top:10px;">
+        <button type="button" class="btn btn-primary" onclick="applyStudentsList()">Salvar Lista</button>
+        <button type="button" class="btn btn-soft" onclick="loadSampleStudents()">Turma Exemplo</button>
+      </div>
+      <div class="msg-box msg-ok" id="studentsMsg"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 2: LEITURA / CORREÇÃO ==================== -->
+  <section id="tab-scan" class="tab-panel">
+    <div class="card card-accent">
+      <div class="eyebrow" id="scanEyebrow">LEITURA ÓPTICA OMR • GRADE 3 COLUNAS × 12 LINHAS</div>
+      <div class="card-header">
+        <h2 class="card-title">Correção dos Cartões</h2>
+        <span class="disc-tag" id="scanRuleBadge">36 Questões</span>
+      </div>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="modeLiveBtn" onclick="setEntryMode('live')">Scanner Vivo</button>
+        <button type="button" class="mode-tab" id="modePhotoBtn" onclick="setEntryMode('photo')">Foto / Galeria</button>
+        <button type="button" class="mode-tab" id="modeKeyBtn" onclick="setEntryMode('keypad')">Toque Rápido</button>
+      </div>
+
+      <div id="box-live">
+        <p class="card-desc">Enquadre os <strong>4 quadrados pretos</strong> nos cantos da grade de 3 colunas × 12 linhas. O disparo ocorre automaticamente e salva a foto do cartão.</p>
+        <label class="field-label" for="liveSelect">Próximo estudante a escanear:</label>
+        <select id="liveSelect" style="margin-bottom:10px;"></select>
+        <button type="button" class="btn btn-primary btn-block" onclick="startLiveScanner()">Abrir Câmera Scanner (Disparo Automático)</button>
+
+        <div class="live-scanner-box" id="liveWrap">
+          <video id="liveVideo" playsinline muted></video>
+          <div class="scanner-overlay">
+            <div class="scanner-hud-top" id="liveHud">Enquadre os 4 quadrados pretos dentro da moldura</div>
+            <div class="scanner-frame">
+              <div class="corner-mark c-tl"></div>
+              <div class="corner-mark c-tr"></div>
+              <div class="corner-mark c-bl"></div>
+              <div class="corner-mark c-br"></div>
+            </div>
+          </div>
+          <div class="scanner-controls">
+            <button type="button" class="btn btn-pink-dark btn-sm" style="flex:1;" onclick="captureFrameNow()">Capturar Agora</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="stopLiveScanner()">Fechar Câmera</button>
+          </div>
+        </div>
+        <div class="msg-box" id="liveMsg"></div>
+      </div>
+
+      <div id="box-photo" style="display:none;">
+        <p class="card-desc">Selecione 1 foto ou um lote da galeria na ordem da lista. As imagens ficam vinculadas para auditoria e exportação no Excel.</p>
+        <label class="field-label" for="startSelect">Iniciar lote a partir de:</label>
+        <select id="startSelect" style="margin-bottom:10px;"></select>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" onclick="triggerFile('omrCam')">Câmera Nativa</button>
+          <button type="button" class="btn btn-gray" onclick="triggerFile('omrGal')">Galeria / Lote</button>
+        </div>
+        <input type="file" id="omrCam" accept="image/*" capture="environment" style="display:none" onchange="handleOmrFiles(event)">
+        <input type="file" id="omrGal" accept="image/*" multiple style="display:none" onchange="handleOmrFiles(event)">
+        <div class="msg-box" id="omrMsg"></div>
+      </div>
+
+      <div id="box-keypad" style="display:none;">
+        <p class="card-desc">Digitação rápida (A–E ou BRANCO) percorrendo os 36 itens e avançando automaticamente para o próximo estudante.</p>
+        <div class="keypad-box">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="keypadStudent" onchange="selectKeypadStudent()"></select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepKeypadStudent(-1)">◀</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepKeypadStudent(1)">▶</button>
+          </div>
+          <div class="strip-grid-36" id="keypadStrip"></div>
+          <div class="keypad-6">
+            <button type="button" class="key-btn" onclick="pressKeypad('A')">A</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('B')">B</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('C')">C</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('D')">D</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('E')">E</button>
+            <button type="button" class="key-btn blank-key" onclick="pressKeypad('BRANCO')">BRANCO</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="backspaceKeypad()">⌫ Voltar 1 item</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearStudentAnswers()">Limpar aluno</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="omr-preview-wrap" id="omrPreviewWrap">
+        <canvas id="omrCanvas" onclick="handleCanvasTap(event)"></canvas>
+        <div class="omr-legend" id="omrLegend">Âncoras detectadas</div>
+        <div style="margin-top:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="startManualCorners()">Ajustar 4 Cantos Manualmente</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="stat-card">
+        <div class="stat-label">Média Geral</div>
+        <div class="stat-val" id="statAvg">0,0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Maior Acerto</div>
+        <div class="stat-val" style="color:var(--pink);" id="statMax">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Corrigidos</div>
+        <div class="stat-val" style="color:var(--gray-mid);" id="statGraded">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">TERMÔMETRO PEDAGÓGICO • REVISÃO EM SALA</div>
+      <h3 class="card-title" style="font-size:14px;margin-bottom:6px;">Questões críticas (&lt; 50% de acerto)</h3>
+      <div id="thermometerList" style="font-size:12.5px;color:var(--muted);">Lance os cartões para visualizar os itens críticos.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" style="font-size:15px;">Boletim do Simulado por Estudante</h3>
+        <span class="disc-tag">Toque para editar</span>
+      </div>
+      <div id="studentsResultsList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 3: TRI & CHUTE ==================== -->
+  <section id="tab-tri" class="tab-panel">
+    <div class="card card-accent">
+      <div class="eyebrow">PSICOMETRIA ENEM 3PL • DETECTOR DE CHUTE</div>
+      <div class="card-header">
+        <h2 class="card-title">Simulação TRI &amp; Coerência</h2>
+        <span class="disc-tag">c = 0,20 • D = 1,7</span>
+      </div>
+      <p class="card-desc">Calcula proficiência (<strong>&theta;</strong>), escala ENEM (<strong>500 &plusmn; 100</strong>), nota TRI (0–10) e sinaliza acertos incoerentes (acertar itens difíceis errando os fáceis = <strong>Provável Chute</strong>).</p>
+      <button type="button" class="btn btn-primary btn-block" onclick="runTRI()">Calcular Simulação TRI da Turma</button>
+      <div class="msg-box msg-info" id="triMsg"></div>
+    </div>
+
+    <div class="card" id="triScoresCard" style="display:none;">
+      <h3 class="card-title" style="font-size:14px;margin-bottom:8px;">Proficiência ENEM vs. Nota Clássica (TCT)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="triScoresTable"></table>
+      </div>
+    </div>
+
+    <div class="card" id="triItemsCard" style="display:none;">
+      <h3 class="card-title" style="font-size:14px;margin-bottom:8px;">Parâmetros Calibrados dos Itens</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="triItemsTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 4: DETECTOR DE COLA (SIMILARIDADE) ==================== -->
+  <section id="tab-cheat" class="tab-panel">
+    <div class="card card-accent">
+      <div class="eyebrow">AUDITORIA ESTATÍSTICA • ANÁLISE DE PARES</div>
+      <div class="card-header">
+        <h2 class="card-title">Detector de Possível Cola</h2>
+        <span class="disc-tag">Coincidência de Erros</span>
+      </div>
+      <p class="card-desc">Cruza todos os cartões da turma ($N \times N$) analisando <strong>coincidência de alternativas erradas idênticas</strong>, sequências contínuas iguais e assimetria de desempenho (evitando falsos positivos em alunos com nota alta).</p>
+      <button type="button" class="btn btn-primary btn-block" onclick="runCheatDetector()">Analisar Similaridade Entre Cartões</button>
+      <div class="msg-box msg-info" id="cheatMsg"></div>
+    </div>
+
+    <div class="card" id="cheatResultsCard" style="display:none;">
+      <div class="card-header">
+        <h3 class="card-title" style="font-size:15px;">Pares Sinalizados para Inspeção</h3>
+        <span class="disc-tag" id="cheatPairsBadge">0 pares</span>
+      </div>
+      <div id="cheatPairsList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 5: EXPORTAR EXCEL (.XLSX) ==================== -->
+  <section id="tab-export" class="tab-panel">
+    <div class="card card-accent">
+      <div class="eyebrow">PLANILHAS EXECUTIVAS .XLSX • 5 ABAS, FÓRMULAS, GRÁFICOS &amp; FOTOS</div>
+      <h2 class="card-title">Exportar Excel Oficial (.xlsx)</h2>
+      <p class="card-desc">Gera 100% offline arquivos <strong>.xlsx</strong> adaptados aos blocos editáveis configurados: <strong>Resumo e Notas</strong>, <strong>Gabarito e Respostas</strong>, <strong>Análise de Questões</strong>, <strong>Desempenho por Matéria</strong> e <strong>Registros Fotográficos</strong>.</p>
+
+      <div style="display:grid;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-block" onclick="exportExcelWorkbook('sim')">Baixar Excel Simulado Completo (5 Abas + Gráficos + Fotos)</button>
+        <button type="button" class="btn btn-gray btn-block" onclick="exportExcelWorkbook('tri')">Baixar Excel Simulação TRI &amp; Auditoria (4 Abas + Gráfico)</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadCSV()">CSV Rápido</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyTSV()">Copiar Tabela</button>
+      </div>
+      <div class="msg-box msg-ok" id="exportMsg"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">SEGURANÇA DE DADOS</div>
+      <h2 class="card-title">Backup e Restauração (JSON)</h2>
+      <p class="card-desc">Salve um backup completo (blocos de disciplinas, gabarito, respostas, auditoria e fotos) para restaurar em outro dispositivo.</p>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-outline" onclick="exportBackupJSON()">Exportar Backup</button>
+        <button type="button" class="btn btn-outline" onclick="triggerFile('importJsonInput')">Restaurar Backup</button>
+      </div>
+      <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" onchange="importBackupJSON(event)">
+      <button type="button" class="btn btn-danger btn-block btn-sm" onclick="resetAllData()">Zerar Todos os Dados da Turma</button>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    Idealizado por Prof. Renato C Rocha - Todos os direitos reservados
+  </footer>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" id="nav-config" onclick="switchTab('config')">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Config
+  </button>
+  <button type="button" class="nav-btn" id="nav-scan" onclick="switchTab('scan')">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    Leitura
+  </button>
+  <button type="button" class="nav-btn" id="nav-tri" onclick="switchTab('tri')">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    TRI/Chute
+  </button>
+  <button type="button" class="nav-btn" id="nav-cheat" onclick="switchTab('cheat')">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    Cola
+  </button>
+  <button type="button" class="nav-btn" id="nav-export" onclick="switchTab('export')">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+    Excel
+  </button>
+</nav>
+
+<!-- MODAL DE EDIÇÃO MANUAL -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div>
+        <div class="eyebrow">CARTÃO INDIVIDUAL • 36 QUESTÕES</div>
+        <h3 class="card-title" id="modalStudentName">Estudante</h3>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeEditModal()">✕ Fechar</button>
+    </div>
+    <p class="card-desc" id="modalAlertText" style="color:var(--pink-dark);font-weight:700;"></p>
+    <div id="modalPhotoBox" style="margin-bottom:10px;text-align:center;display:none;">
+      <img id="modalPhotoImg" alt="Cartão registrado" style="max-width:100%;max-height:190px;border-radius:10px;border:1px solid var(--pink-border);">
+    </div>
+    <div id="modalQuestionsList"></div>
+    <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="closeEditModal()">Concluir Conferência</button>
+  </div>
+</div>
+
+<!-- MODAL DE AJUDA -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 class="card-title">Correção Flash Simulados • v1.0</h3>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeHelpModal()">✕ Fechar</button>
+    </div>
+    <div style="font-size:13px;color:var(--text);line-height:1.5;">
+      <p><strong>1. Blocos Editáveis (até 36 Questões):</strong> Na aba <em>Config</em>, aumente ou diminua a quantidade de questões de cada disciplina usando os botões <code>−</code> e <code>+</code>, adicione novas matérias ou remova componentes. A grade física de 3 colunas × 12 linhas permanece fixa para a leitura óptica, enquanto a distribuição lógica e o PDF imprimível atualizam automaticamente.</p>
+      <p><strong>2. Leitura OMR (3 Colunas × 12 Linhas):</strong> Enquadre os 4 quadrados pretos que delimitam a área de respostas do cartão de 36 questões. Se o simulado tiver menos de 36 itens (ex.: 24 ou 30 questões), as linhas excedentes são ignoradas automaticamente.</p>
+      <p><strong>3. Simulação TRI &amp; Detector de Chute:</strong> Estima a proficiência no modelo logístico 3PL do ENEM e alerta quando um estudante acerta questões difíceis errando as fáceis.</p>
+      <p><strong>4. Detector de Possível Cola:</strong> Compara todos os pares de cartões da turma verificando a coincidência de alternativas erradas idênticas e sequências seguidas iguais, oferecendo um Raio-X visual lado a lado.</p>
+      <p style="margin-top:12px;font-weight:700;color:var(--gray-dark);">Idealizado por Prof. Renato C Rocha - Todos os direitos reservados</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== SAFE STORAGE ====================
+var MEM_STORE = {};
+var safeStorage = {
+  getItem: function(k) {
+    try { var v = window.localStorage.getItem(k); if (v !== null) return v; } catch(e) {}
+    try { var s = window.sessionStorage.getItem(k); if (s !== null) return s; } catch(e) {}
+    return Object.prototype.hasOwnProperty.call(MEM_STORE, k) ? MEM_STORE[k] : null;
+  },
+  setItem: function(k, v) {
+    MEM_STORE[k] = String(v);
+    try { window.localStorage.setItem(k, String(v)); } catch(e) {}
+    try { window.sessionStorage.setItem(k, String(v)); } catch(e) {}
+  },
+  removeItem: function(k) {
+    delete MEM_STORE[k];
+    try { window.localStorage.removeItem(k); } catch(e) {}
+    try { window.sessionStorage.removeItem(k); } catch(e) {}
+  }
+};
+
+// ==================== CONSTANTES CALIBRADAS (GRADE 3x12 = 36Q) ====================
+var STORAGE_KEY = 'correcao_flash_simulados_36q_v1';
+var MAX_Q = 36;
+var OPTS = ['A', 'B', 'C', 'D', 'E'];
+
+var PRESET_ENEM_12 = [
+  { code: 'POR', name: 'Língua Portuguesa', count: 3 },
+  { code: 'LIT', name: 'Literatura', count: 3 },
+  { code: 'EST', name: 'Língua Estrangeira', count: 3 },
+  { code: 'ART', name: 'Artes', count: 3 },
+  { code: 'HIS', name: 'História', count: 3 },
+  { code: 'GEO', name: 'Geografia', count: 3 },
+  { code: 'FIL', name: 'Filosofia', count: 3 },
+  { code: 'SOC', name: 'Sociologia', count: 3 },
+  { code: 'BIO', name: 'Biologia', count: 3 },
+  { code: 'FIS', name: 'Física', count: 3 },
+  { code: 'QUI', name: 'Química', count: 3 },
+  { code: 'MAT', name: 'Matemática', count: 3 }
+];
+
+var PRESET_4_AREAS = [
+  { code: 'LIN', name: 'Linguagens e Códigos', count: 9 },
+  { code: 'HUM', name: 'Ciências Humanas', count: 9 },
+  { code: 'NAT', name: 'Ciências da Natureza', count: 9 },
+  { code: 'MAT', name: 'Matemática e Tecnologias', count: 9 }
+];
+
+// Coordenadas normalizadas calibradas para o cartão 3 colunas x 12 linhas delimitado pelas 4 âncoras
+var COL_X_3BLOCKS = [
+  [0.104, 0.146, 0.188, 0.230, 0.272],
+  [0.440, 0.482, 0.524, 0.566, 0.608],
+  [0.776, 0.818, 0.860, 0.902, 0.944]
+];
+var ROW_Y_12 = [0.115, 0.192, 0.267, 0.344, 0.422, 0.498, 0.574, 0.652, 0.730, 0.804, 0.882, 0.959];
+
+var state = {
+  classTitle: '1º Simulado ENEM — 3ª Série EM',
+  disciplines: JSON.parse(JSON.stringify(PRESET_ENEM_12)),
+  key: Array(MAX_Q).fill(''),
+  students: [],
+  triCache: null
+};
+
+var keypadState = { studentIdx: 0, qIdx: 0 };
+var omrSession = { canvas: null, bin: null, w: 0, h: 0, studentIdx: 0, manualPts: [] };
+var liveScanner = { stream: null, timer: null, stableHits: 0, lastSig: '', cooldown: 0 };
+var modalContext = { studentIdx: 0 };
+
+function getTotalConfiguredQ() {
+  var sum = 0;
+  for (var i = 0; i < state.disciplines.length; i++) {
+    sum += (parseInt(state.disciplines[i].count, 10) || 0);
+  }
+  return Math.min(MAX_Q, sum);
+}
+
+function getComputedBlocks() {
+  var blocks = [];
+  var cursor = 0;
+  for (var i = 0; i < state.disciplines.length; i++) {
+    var d = state.disciplines[i];
+    var cnt = Math.max(0, Math.min(MAX_Q - cursor, parseInt(d.count, 10) || 0));
+    var start = cursor;
+    var end = cursor + cnt - 1;
+    var rangeStr = cnt === 0
+      ? '0 itens'
+      : (cnt === 1
+          ? ('Q' + pad2(start + 1))
+          : ('Q' + pad2(start + 1) + '–Q' + pad2(end + 1)));
+    blocks.push({
+      idx: i,
+      code: (d.code || 'MAT').toUpperCase(),
+      name: d.name || 'Disciplina',
+      count: cnt,
+      start: start,
+      end: end,
+      range: rangeStr
+    });
+    cursor += cnt;
+  }
+  return blocks;
+}
+
+function getDisciplineForQuestion(qIdx) {
+  var blocks = getComputedBlocks();
+  for (var i = 0; i < blocks.length; i++) {
+    if (blocks[i].count > 0 && qIdx >= blocks[i].start && qIdx <= blocks[i].end) {
+      return blocks[i];
+    }
+  }
+  return null;
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function round1(num) { return Math.round(num * 10) / 10; }
+function fmt1(num) { return round1(num).toFixed(1).replace('.', ','); }
+
+function createEmptyStudent(name) {
+  return {
+    name: name,
+    ans: Array(MAX_Q).fill(''),
+    alerts: [],
+    photo: ''
+  };
+}
+
+function saveState() {
+  safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function loadState() {
+  try {
+    var raw = safeStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.classTitle = parsed.classTitle || state.classTitle;
+        if (Array.isArray(parsed.disciplines) && parsed.disciplines.length > 0) {
+          state.disciplines = parsed.disciplines.map(function(d) {
+            return {
+              code: (d.code || 'DSC').toUpperCase().slice(0, 4),
+              name: d.name || 'Disciplina',
+              count: Math.max(0, Math.min(MAX_Q, parseInt(d.count, 10) || 0))
+            };
+          });
+        }
+        state.key = Array.isArray(parsed.key) ? parsed.key.concat(Array(MAX_Q).fill('')).slice(0, MAX_Q) : Array(MAX_Q).fill('');
+        state.students = Array.isArray(parsed.students) ? parsed.students.map(function(s) {
+          var st = Object.assign(createEmptyStudent(s.name || 'Estudante'), s);
+          st.ans = Array.isArray(st.ans) ? st.ans.concat(Array(MAX_Q).fill('')).slice(0, MAX_Q) : Array(MAX_Q).fill('');
+          return st;
+        }) : [];
+      }
+    }
+  } catch (e) {}
+  if (state.students.length === 0) {
+    state.students = [
+      createEmptyStudent('01 - Ana Clara Silva'),
+      createEmptyStudent('02 - Bruno Henrique Souza'),
+      createEmptyStudent('03 - Carlos Eduardo Lima'),
+      createEmptyStudent('04 - Daniela Martins Costa')
+    ];
+  }
+}
+
+function makeEvidenceThumbnail(srcCanvas) {
+  var maxW = 300;
+  var scale = Math.min(1, maxW / srcCanvas.width);
+  var w = Math.round(srcCanvas.width * scale);
+  var h = Math.round(srcCanvas.height * scale);
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(srcCanvas, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', 0.72);
+}
+
+function playBeep() {
+  try {
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    var ctx = new AudioCtx();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.17);
+  } catch (e) {}
+}
+
+// ==================== NAVEGAÇÃO ====================
+function switchTab(tabName) {
+  stopLiveScanner();
+  var panels = document.querySelectorAll('.tab-panel');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  var navs = document.querySelectorAll('.nav-btn');
+  for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
+  var target = document.getElementById('tab-' + tabName);
+  var nav = document.getElementById('nav-' + tabName);
+  if (target) target.classList.add('active');
+  if (nav) nav.classList.add('active');
+  refreshAllViews();
+}
+
+function setEntryMode(mode) {
+  if (mode !== 'live') stopLiveScanner();
+  var modes = ['live', 'photo', 'keypad'];
+  var btnMap = { live: 'modeLiveBtn', photo: 'modePhotoBtn', keypad: 'modeKeyBtn' };
+  for (var i = 0; i < modes.length; i++) {
+    var m = modes[i];
+    var box = document.getElementById('box-' + m);
+    var btn = document.getElementById(btnMap[m]);
+    if (box) box.style.display = (m === mode) ? 'block' : 'none';
+    if (btn) btn.classList.toggle('active', m === mode);
+  }
+  if (mode === 'keypad') renderKeypad();
+}
+
+function showMsg(elId, text, type) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  el.className = 'msg-box ' + (type === 'err' ? 'msg-err' : (type === 'info' ? 'msg-info' : 'msg-ok'));
+  el.innerHTML = text;
+  el.style.display = 'block';
+}
+
+function triggerFile(inputId) {
+  var inp = document.getElementById(inputId);
+  if (inp) { inp.value = ''; inp.click(); }
+}
+
+function openHelpModal() { document.getElementById('helpModal').classList.add('open'); }
+function closeHelpModal() { document.getElementById('helpModal').classList.remove('open'); }
+
+// ==================== CONSTRUTOR DE BLOCOS EDITÁVEIS (36Q) ====================
+function renderDisciplinesBuilder() {
+  var blocks = getComputedBlocks();
+  var totalQ = getTotalConfiguredQ();
+  var html = '';
+
+  for (var i = 0; i < blocks.length; i++) {
+    var b = blocks[i];
+    html += '<div class="disc-builder-row">'
+      + '<span class="q-range-pill">' + b.range + '</span>'
+      + '<input type="text" maxlength="4" value="' + b.code + '" placeholder="SIGLA" oninput="updateBlockField(' + i + ',\'code\',this.value)" style="text-transform:uppercase;font-weight:800;text-align:center;padding:6px 4px;font-size:12px;">'
+      + '<input type="text" value="' + b.name + '" placeholder="Nome da Disciplina" oninput="updateBlockField(' + i + ',\'name\',this.value)" style="padding:6px 8px;font-size:12.5px;">'
+      + '<div class="qty-stepper">'
+      +   '<button type="button" class="qty-btn" onclick="changeBlockCount(' + i + ',-1)">−</button>'
+      +   '<span class="qty-val">' + b.count + '</span>'
+      +   '<button type="button" class="qty-btn" onclick="changeBlockCount(' + i + ',1)">+</button>'
+      + '</div>'
+      + '<button type="button" class="del-row-btn" onclick="removeDisciplineBlock(' + i + ')" title="Remover disciplina">✕</button>'
+      + '</div>';
+  }
+
+  document.getElementById('disciplinesBuilderList').innerHTML = html;
+  document.getElementById('totalQBadge').textContent = totalQ + ' / 36 Questões';
+  document.getElementById('keyTitleCount').textContent = String(totalQ);
+  document.getElementById('topSubtitle').textContent = totalQ + ' Questões • ' + blocks.filter(function(x){return x.count>0;}).length + ' Disciplinas (Grade 3×12)';
+  document.getElementById('scanRuleBadge').textContent = totalQ + ' Questões';
+}
+
+function changeBlockCount(idx, delta) {
+  var totalQ = getTotalConfiguredQ();
+  var cur = parseInt(state.disciplines[idx].count, 10) || 0;
+  if (delta > 0 && totalQ >= MAX_Q) {
+    alert('Limite máximo de 36 questões da grade atingido! Reduza outra disciplina antes de aumentar esta.');
+    return;
+  }
+  var next = Math.max(0, Math.min(MAX_Q, cur + delta));
+  state.disciplines[idx].count = next;
+  saveState();
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+  renderKeypad();
+}
+
+function updateBlockField(idx, field, val) {
+  if (field === 'code') {
+    state.disciplines[idx].code = (val || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'DSC';
+  } else {
+    state.disciplines[idx].name = val || 'Disciplina';
+  }
+  saveState();
+  renderKeyGrid();
+  refreshAllViews();
+}
+
+function addDisciplineBlock() {
+  var totalQ = getTotalConfiguredQ();
+  var rem = MAX_Q - totalQ;
+  var addQty = rem >= 3 ? 3 : (rem > 0 ? rem : 0);
+  state.disciplines.push({ code: 'NOV', name: 'Nova Disciplina', count: addQty });
+  saveState();
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+}
+
+function removeDisciplineBlock(idx) {
+  if (state.disciplines.length <= 1) {
+    alert('Mantenha pelo menos uma disciplina no simulado.');
+    return;
+  }
+  state.disciplines.splice(idx, 1);
+  saveState();
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+  renderKeypad();
+}
+
+function resetPresetEnem12() {
+  state.disciplines = JSON.parse(JSON.stringify(PRESET_ENEM_12));
+  saveState();
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+  renderKeypad();
+}
+
+function resetPreset4Areas() {
+  state.disciplines = JSON.parse(JSON.stringify(PRESET_4_AREAS));
+  saveState();
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+  renderKeypad();
+}
+
+// ==================== GERADOR DE CARTÃO-RESPOSTA PDF/IMPRESSÃO SINCRONIZADO ====================
+function printSynchronizedCard() {
+  var totalQ = getTotalConfiguredQ();
+  var title = state.classTitle || 'Simulado Multidisciplinar ENEM (36 Questões)';
+  var w = window.open('', '_blank');
+  if (!w) {
+    alert('Permita pop-ups no navegador para abrir a visualização de impressão do cartão-resposta.');
+    return;
+  }
+
+  function buildSingleCardHtml() {
+    var colsHtml = '';
+    for (var col = 0; col < 3; col++) {
+      var rows = '';
+      for (var r = 0; r < 12; r++) {
+        var qIdx = col * 12 + r;
+        var disc = getDisciplineForQuestion(qIdx);
+        var active = qIdx < totalQ && disc !== null;
+        var tag = active ? disc.code : '—';
+        rows += '<tr style="' + (active ? '' : 'opacity:0.25;') + '">'
+          + '<td class="qnum">' + pad2(qIdx + 1) + '</td>'
+          + '<td class="qtag">' + tag + '</td>'
+          + '<td><span class="bub">A</span></td>'
+          + '<td><span class="bub">B</span></td>'
+          + '<td><span class="bub">C</span></td>'
+          + '<td><span class="bub">D</span></td>'
+          + '<td><span class="bub">E</span></td>'
+          + '</tr>';
+      }
+      colsHtml += '<table class="qtable"><thead><tr><th>Q</th><th>DISC</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    return '<div class="card-sheet">'
+      + '<div class="hdr">'
+      +   '<div class="school">Escola de Educação Básica Professora Lourdes Ângela Sarturi Lago</div>'
+      +   '<div class="subtitle">' + title + ' • (' + totalQ + ' Questões)</div>'
+      +   '<div class="meta-line"><span>Estudante: ___________________________________________</span><span>Turma: _________</span><span>Nota: _______</span></div>'
+      + '</div>'
+      + '<div class="body-split">'
+      +   '<div class="instr-col">'
+      +     '<div class="instr-title">INSTRUÇÕES DE PREENCHIMENTO</div>'
+      +     '<ol>'
+      +       '<li>Escreva seu nome completo nos campos indicados.</li>'
+      +       '<li>Não haverá substituição do cartão-resposta.</li>'
+      +       '<li>Não amasse, não dobre e não rasure esta folha.</li>'
+      +       '<li>Preencha todo o círculo com caneta esferográfica preta.</li>'
+      +       '<li>Não utilize lápis ou lapiseira.</li>'
+      +       '<li>Marcações duplas, em branco ou rasuradas anulam o item.</li>'
+      +     '</ol>'
+      +     '<div class="ex-box">'
+      +       '<div class="ex-title">EXEMPLO DE PREENCHIMENTO</div>'
+      +       '<div class="ex-row">Resposta = A &nbsp; <svg width="13.5" height="13.5" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.2" fill="#000000" stroke="#000000" stroke-width="1.2"/></svg> <span class="bub">B</span> <span class="bub">C</span> <span class="bub">D</span> <span class="bub">E</span></div>'
+      +       '<div class="ex-row">Resposta = D &nbsp; <span class="bub">A</span> <span class="bub">B</span> <span class="bub">C</span> <svg width="13.5" height="13.5" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.2" fill="#000000" stroke="#000000" stroke-width="1.2"/></svg> <span class="bub">E</span></div>'
+      +     '</div>'
+      +     '<div class="sign-box">Data: ____/____/2026<br><br>Assinatura: _______________________</div>'
+      +   '</div>'
+      +   '<div class="omr-zone">'
+      +     '<svg class="fiducial f-tl" width="13" height="13" viewBox="0 0 13 13"><rect x="0" y="0" width="13" height="13" fill="#000000"/></svg>'
+      +     '<svg class="fiducial f-tr" width="13" height="13" viewBox="0 0 13 13"><rect x="0" y="0" width="13" height="13" fill="#000000"/></svg>'
+      +     '<svg class="fiducial f-bl" width="13" height="13" viewBox="0 0 13 13"><rect x="0" y="0" width="13" height="13" fill="#000000"/></svg>'
+      +     '<svg class="fiducial f-br" width="13" height="13" viewBox="0 0 13 13"><rect x="0" y="0" width="13" height="13" fill="#000000"/></svg>'
+      +     '<div class="cols-wrap">' + colsHtml + '</div>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+  }
+
+  var docHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Cartão-Resposta 36Q (Alta Legibilidade)</title><style>'
+    + '@page { size: A4 portrait; margin: 6mm; }'
+    + 'body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }'
+    + '.card-sheet { border: 1.5px solid #111; border-radius: 6px; padding: 6px 8px; height: 135mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }'
+    + '.cut-line { border-top: 1.5px dashed #555; text-align: center; font-size: 9px; color: #555; margin: 3.5mm 0; line-height: 0.1em; }'
+    + '.cut-line span { background: #fff; padding: 0 8px; }'
+    + '.school { font-size: 10.5px; font-weight: 900; text-transform: uppercase; }'
+    + '.subtitle { font-size: 9px; font-weight: 700; color: #333; margin-bottom: 3px; }'
+    + '.meta-line { display: flex; justify-content: space-between; font-size: 9px; border-bottom: 1px solid #bbb; padding-bottom: 3px; }'
+    + '.body-split { display: grid; grid-template-columns: 30% 68.5%; gap: 1.5%; flex: 1; margin-top: 4px; }'
+    + '.instr-col { font-size: 8px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid #ddd; padding-right: 5px; }'
+    + '.instr-title { font-weight: 900; font-size: 8.5px; margin-bottom: 2px; }'
+    + '.instr-col ol { margin: 0; padding-left: 12px; line-height: 1.28; }'
+    + '.ex-box { border: 1px solid #aaa; border-radius: 4px; padding: 4px; background: #fafafa; }'
+    + '.ex-title { font-weight: 800; font-size: 7.8px; margin-bottom: 3px; text-align: center; color: #222; }'
+    + '.ex-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 0; font-size: 7.8px; }'
+    + '.sign-box { font-size: 8.2px; }'
+    + '.omr-zone { position: relative; padding: 12px 13px; border: 1px solid #e5e7eb; display: flex; align-items: center; }'
+    + '.fiducial { position: absolute; width: 13px; height: 13px; display: block; }'
+    + '.f-tl { top: 2px; left: 2px; } .f-tr { top: 2px; right: 2px; } .f-bl { bottom: 2px; left: 2px; } .f-br { bottom: 2px; right: 2px; }'
+    + '.cols-wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; width: 100%; }'
+    + '.qtable { width: 100%; border-collapse: collapse; font-size: 8px; text-align: center; }'
+    + '.qtable th { background: #f3f4f6; font-weight: 800; padding: 2px 0.5px; border-bottom: 1px solid #999; font-size: 7.5px; color: #374151; }'
+    + '.qtable td { padding: 1.1px 0.3px; border-bottom: 0.5px solid #f3f4f6; }'
+    + '.qnum { font-weight: 800; font-size: 7.8px; color: #111; } .qtag { font-size: 6.8px; font-weight: 700; color: #4b5563; }'
+    + '.bub { display: inline-flex; align-items: center; justify-content: center; width: 13.5px; height: 13.5px; border-radius: 50%; border: 1.15px solid #374151; font-size: 7.2px; font-weight: 600; color: #9ca3af; background: #ffffff; }'
+    + '</style></head><body>'
+    + buildSingleCardHtml()
+    + '<div class="cut-line"><span>✂ RECORTE AQUI (2 CARTÕES POR FOLHA A4)</span></div>'
+    + buildSingleCardHtml()
+    + '<script>window.onload = function(){ window.print(); };<\/script>'
+    + '</body></html>';
+
+  w.document.open();
+  w.document.write(docHtml);
+  w.document.close();
+}
+
+// ==================== GABARITO & LISTA DE ESTUDANTES ====================
+function renderKeyGrid() {
+  var container = document.getElementById('keyGridContainer');
+  var blocks = getComputedBlocks();
+  var html = '';
+
+  for (var b = 0; b < blocks.length; b++) {
+    var blk = blocks[b];
+    if (blk.count <= 0) continue;
+    html += '<div class="disc-group">'
+      + '<div class="disc-header"><span class="disc-name">' + blk.name + ' (' + blk.code + ')</span>'
+      + '<span class="disc-tag">' + blk.range + ' • ' + blk.count + ' item(ns)</span></div>';
+
+    for (var q = blk.start; q <= blk.end; q++) {
+      var curVal = state.key[q] || '';
+      var btns = '<div class="opt-group">';
+      for (var o = 0; o < OPTS.length; o++) {
+        var opt = OPTS[o];
+        btns += '<button type="button" class="opt-btn' + (curVal === opt ? ' selected' : '') + '" onclick="setKeyOpt(' + q + ',\'' + opt + '\')">' + opt + '</button>';
+      }
+      btns += '<button type="button" class="opt-btn anul-btn' + (curVal === 'ANULADA' ? ' selected-anul' : '') + '" onclick="setKeyOpt(' + q + ',\'ANULADA\')">ANUL</button></div>';
+      html += '<div class="q-row"><span class="q-num">Q' + pad2(q + 1) + '</span>' + btns + '</div>';
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html || '<p class="card-desc">Adicione questões nos blocos acima para configurar o gabarito.</p>';
+}
+
+function setKeyOpt(qIdx, opt) {
+  state.key[qIdx] = (state.key[qIdx] === opt) ? '' : opt;
+  saveState();
+  renderKeyGrid();
+  refreshAllViews();
+}
+
+function fillExampleKey() {
+  var pat = ['A','C','B','D','E','A','B','D','C','E','A','B'];
+  for (var i = 0; i < MAX_Q; i++) state.key[i] = pat[i % pat.length];
+  saveState();
+  renderKeyGrid();
+  refreshAllViews();
+}
+
+function clearKey() {
+  state.key = Array(MAX_Q).fill('');
+  saveState();
+  renderKeyGrid();
+  refreshAllViews();
+}
+
+function saveMeta() {
+  state.classTitle = document.getElementById('classTitleInput').value.trim();
+  saveState();
+  refreshAllViews();
+}
+
+function applyStudentsList() {
+  var raw = document.getElementById('studentsTextarea').value;
+  var lines = raw.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+  if (lines.length === 0) {
+    showMsg('studentsMsg', '⚠️ Insira pelo menos um nome na lista.', 'err');
+    return;
+  }
+  var oldMap = {};
+  for (var i = 0; i < state.students.length; i++) {
+    oldMap[state.students[i].name.toLowerCase()] = state.students[i];
+  }
+  state.students = lines.map(function(name) {
+    var existing = oldMap[name.toLowerCase()];
+    if (existing) { existing.name = name; return existing; }
+    return createEmptyStudent(name);
+  });
+  saveState();
+  refreshAllViews();
+  showMsg('studentsMsg', 'Lista salva com <strong>' + state.students.length + ' estudantes</strong>.', 'ok');
+}
+
+function loadSampleStudents() {
+  var sample = [
+    '01 - Ana Clara Silva',
+    '02 - Bruno Henrique Souza',
+    '03 - Carlos Eduardo Lima',
+    '04 - Daniela Martins Costa',
+    '05 - Eduardo Pereira Santos',
+    '06 - Fernanda Oliveira Rocha'
+  ];
+  document.getElementById('studentsTextarea').value = sample.join('\n');
+  applyStudentsList();
+}
+
+// ==================== CÁLCULOS DO SIMULADO (36Q FLEXÍVEL) ====================
+function isQuestionHit(studentAns, keyVal) {
+  if (!keyVal) return false;
+  if (keyVal === 'ANULADA') return true;
+  return studentAns === keyVal;
+}
+
+function calcSimulado(student) {
+  var totalQ = getTotalConfiguredQ();
+  var blocks = getComputedBlocks();
+  var ans = student.ans || Array(MAX_Q).fill('');
+  var key = state.key;
+
+  var hasAny = false;
+  for (var i = 0; i < totalQ; i++) {
+    if (ans[i] || key[i] === 'ANULADA') { hasAny = true; break; }
+  }
+
+  var totalHits = 0;
+  var itemCorrect = Array(MAX_Q).fill(false);
+  var blockResults = [];
+
+  for (var b = 0; b < blocks.length; b++) {
+    var blk = blocks[b];
+    var bHits = 0;
+    for (var q = blk.start; q <= blk.end; q++) {
+      if (hasAny && isQuestionHit(ans[q], key[q])) {
+        bHits++;
+        totalHits++;
+        itemCorrect[q] = true;
+      }
+    }
+    var bGrade = blk.count > 0 ? round1((bHits / blk.count) * 10) : 0;
+    blockResults.push({
+      code: blk.code,
+      name: blk.name,
+      count: blk.count,
+      hits: bHits,
+      grade: bGrade
+    });
+  }
+
+  var generalGrade = totalQ > 0 ? round1((totalHits / totalQ) * 10) : 0;
+  return {
+    hasAny: hasAny,
+    totalQ: totalQ,
+    totalHits: totalHits,
+    generalGrade: generalGrade,
+    blockResults: blockResults,
+    itemCorrect: itemCorrect
+  };
+}
+
+// ==================== MOTOR OMR 3 COLUNAS x 12 LINHAS (36 QUESTÕES) ====================
+function computeHomography(srcPts, dstPts) {
+  var A = [], B = [];
+  for (var i = 0; i < 4; i++) {
+    var x = dstPts[i].x, y = dstPts[i].y;
+    var u = srcPts[i].x, v = srcPts[i].y;
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+  }
+  var n = 8;
+  for (var col = 0; col < n; col++) {
+    var pivot = col;
+    for (var row = col + 1; row < n; row++) {
+      if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+    }
+    var tmpRow = A[col]; A[col] = A[pivot]; A[pivot] = tmpRow;
+    var tmpB = B[col]; B[col] = B[pivot]; B[pivot] = tmpB;
+    var div = A[col][col] || 1e-12;
+    for (var c = col; c < n; c++) A[col][c] /= div;
+    B[col] /= div;
+    for (var r = 0; r < n; r++) {
+      if (r !== col) {
+        var factor = A[r][col];
+        for (var c2 = col; c2 < n; c2++) A[r][c2] -= factor * A[col][c2];
+        B[r] -= factor * B[col];
+      }
+    }
+  }
+  return [B[0], B[1], B[2], B[3], B[4], B[5], B[6], B[7], 1];
+}
+
+function projectPoint(H, u, v) {
+  var denom = H[6] * u + H[7] * v + H[8];
+  return {
+    x: (H[0] * u + H[1] * v + H[2]) / denom,
+    y: (H[3] * u + H[4] * v + H[5]) / denom
+  };
+}
+
+function sortFourCorners(pts) {
+  var cx = (pts[0].x + pts[1].x + pts[2].x + pts[3].x) * 0.25;
+  var cy = (pts[0].y + pts[1].y + pts[2].y + pts[3].y) * 0.25;
+  var withAngle = pts.map(function(p) {
+    return { p: p, ang: Math.atan2(p.y - cy, p.x - cx) };
+  }).sort(function(a, b) { return a.ang - b.ang; });
+  return { tl: withAngle[0].p, tr: withAngle[1].p, br: withAngle[2].p, bl: withAngle[3].p };
+}
+
+function extractBinaryAndBlobs(srcCanvas) {
+  var w = srcCanvas.width, h = srcCanvas.height;
+  var d = srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+  var rawGray = new Uint8Array(w * h);
+  for (var i = 0; i < w * h; i++) {
+    var p = i * 4;
+    rawGray[i] = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) | 0;
+  }
+
+  var gray = new Uint8Array(w * h);
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) gray[y * w + x] = rawGray[y * w + x];
+      else {
+        var idx = y * w + x;
+        gray[idx] = ((rawGray[idx - w - 1] + rawGray[idx - w] + rawGray[idx - w + 1]
+                    + rawGray[idx - 1] + rawGray[idx] + rawGray[idx + 1]
+                    + rawGray[idx + w - 1] + rawGray[idx + w] + rawGray[idx + w + 1]) / 9) | 0;
+      }
+    }
+  }
+
+  var integral = new Float64Array((w + 1) * (h + 1));
+  for (var y1 = 0; y1 < h; y1++) {
+    var rowSum = 0;
+    for (var x1 = 0; x1 < w; x1++) {
+      rowSum += gray[y1 * w + x1];
+      integral[(y1 + 1) * (w + 1) + (x1 + 1)] = integral[y1 * (w + 1) + (x1 + 1)] + rowSum;
+    }
+  }
+
+  var bin = new Uint8Array(w * h);
+  var win = Math.max(13, Math.round(Math.min(w, h) * 0.048));
+  for (var y2 = 0; y2 < h; y2++) {
+    var ya = Math.max(0, y2 - win), yb = Math.min(h - 1, y2 + win);
+    for (var x2 = 0; x2 < w; x2++) {
+      var xa = Math.max(0, x2 - win), xb = Math.min(w - 1, x2 + win);
+      var area = (xb - xa + 1) * (yb - ya + 1);
+      var sum = integral[(yb + 1) * (w + 1) + (xb + 1)] - integral[ya * (w + 1) + (xb + 1)]
+              - integral[(yb + 1) * (w + 1) + xa] + integral[ya * (w + 1) + xa];
+      if (gray[y2 * w + x2] < (sum / area) - 22 && gray[y2 * w + x2] < 185) bin[y2 * w + x2] = 1;
+    }
+  }
+
+  var eroded = new Uint8Array(w * h);
+  for (var ey = 1; ey < h - 1; ey++) {
+    for (var ex = 1; ex < w - 1; ex++) {
+      var eidx = ey * w + ex;
+      if (bin[eidx] && bin[eidx - 1] && bin[eidx + 1] && bin[eidx - w] && bin[eidx + w]) eroded[eidx] = 1;
+    }
+  }
+
+  var visited = new Uint8Array(w * h);
+  var queue = new Int32Array(w * h);
+  var blobs = [];
+  var minArea = Math.max(18, Math.round(w * h * 0.00008));
+  var maxArea = Math.round(w * h * 0.02);
+
+  for (var sy = 2; sy < h - 2; sy++) {
+    for (var sx = 2; sx < w - 2; sx++) {
+      var startIdx = sy * w + sx;
+      if (eroded[startIdx] && !visited[startIdx]) {
+        var head = 0, tail = 0;
+        queue[tail++] = startIdx;
+        visited[startIdx] = 1;
+        var minX = sx, maxX = sx, minY = sy, maxY = sy, sumX = 0, sumY = 0, count = 0;
+        while (head < tail) {
+          var cur = queue[head++];
+          var cx = cur % w, cy = (cur / w) | 0;
+          sumX += cx; sumY += cy; count++;
+          if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+          var n1 = cur - 1, n2 = cur + 1, n3 = cur - w, n4 = cur + w;
+          if (cx > 0 && eroded[n1] && !visited[n1]) { visited[n1] = 1; queue[tail++] = n1; }
+          if (cx < w - 1 && eroded[n2] && !visited[n2]) { visited[n2] = 1; queue[tail++] = n2; }
+          if (cy > 0 && eroded[n3] && !visited[n3]) { visited[n3] = 1; queue[tail++] = n3; }
+          if (cy < h - 1 && eroded[n4] && !visited[n4]) { visited[n4] = 1; queue[tail++] = n4; }
+        }
+        if (count >= minArea && count <= maxArea) {
+          var bw = maxX - minX + 1, bh = maxY - minY + 1;
+          var aspect = bw / bh, fill = count / (bw * bh);
+          if (aspect >= 0.58 && aspect <= 1.65 && fill >= 0.56) {
+            blobs.push({ x: sumX / count, y: sumY / count, area: count, fill: fill });
+          }
+        }
+      }
+    }
+  }
+  var quad = blobs.length >= 4 ? findBestAnchorQuad(blobs, w, h) : null;
+  return { bin: bin, quad: quad, blobCount: blobs.length };
+}
+
+function findBestAnchorQuad(blobs, w, h) {
+  var topBlobs = blobs.slice().sort(function(a, b) { return (b.area * b.fill) - (a.area * a.fill); }).slice(0, 18);
+  var xs = topBlobs.map(function(b) { return b.x; }).sort(function(a, b) { return a - b; });
+  var ys = topBlobs.map(function(b) { return b.y; }).sort(function(a, b) { return a - b; });
+  var mx = xs[Math.floor(xs.length / 2)], my = ys[Math.floor(ys.length / 2)];
+
+  var tls = topBlobs.filter(function(b) { return b.x < mx && b.y < my; });
+  var trs = topBlobs.filter(function(b) { return b.x >= mx && b.y < my; });
+  var bls = topBlobs.filter(function(b) { return b.x < mx && b.y >= my; });
+  var brs = topBlobs.filter(function(b) { return b.x >= mx && b.y >= my; });
+
+  if (!tls.length || !trs.length || !bls.length || !brs.length) {
+    tls = topBlobs.filter(function(b) { return b.x < w * 0.5 && b.y < h * 0.5; });
+    trs = topBlobs.filter(function(b) { return b.x >= w * 0.5 && b.y < h * 0.5; });
+    bls = topBlobs.filter(function(b) { return b.x < w * 0.5 && b.y >= h * 0.5; });
+    brs = topBlobs.filter(function(b) { return b.x >= w * 0.5 && b.y >= h * 0.5; });
+  }
+
+  var bestScore = -1e9, bestQuad = null;
+  for (var i = 0; i < tls.length; i++) {
+    for (var j = 0; j < trs.length; j++) {
+      for (var k = 0; k < bls.length; k++) {
+        for (var l = 0; l < brs.length; l++) {
+          var a = tls[i], b = trs[j], c = bls[k], d = brs[l];
+          var areas = [a.area, b.area, c.area, d.area];
+          if (Math.max.apply(null, areas) > Math.min.apply(null, areas) * 4.5) continue;
+          var topW = Math.hypot(b.x - a.x, b.y - a.y), botW = Math.hypot(d.x - c.x, d.y - c.y);
+          var leftH = Math.hypot(c.x - a.x, c.y - a.y), rightH = Math.hypot(d.x - b.x, d.y - b.y);
+          if (topW < w * 0.25 || leftH < h * 0.22) continue;
+          if (Math.abs(topW - botW) > Math.max(topW, botW) * 0.32) continue;
+          if (Math.abs(leftH - rightH) > Math.max(leftH, rightH) * 0.32) continue;
+          var avgArea = (a.area + b.area + c.area + d.area) * 0.25;
+          var score = avgArea * 2.2 + (a.fill + b.fill + c.fill + d.fill) * 220
+                    - Math.abs(topW - botW) * 1.2 - Math.abs(leftH - rightH) * 1.2;
+          if (score > bestScore) { bestScore = score; bestQuad = { tl: a, tr: b, bl: c, br: d }; }
+        }
+      }
+    }
+  }
+  return bestQuad;
+}
+
+function decode36WithHomography(workCanvas, bin, quad) {
+  var w = workCanvas.width, h = workCanvas.height;
+  var totalQ = getTotalConfiguredQ();
+  var H = computeHomography(
+    [quad.tl, quad.tr, quad.bl, quad.br],
+    [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }]
+  );
+
+  var gridW = ((quad.tr.x - quad.tl.x) + (quad.br.x - quad.bl.x)) * 0.5;
+  var gridH = ((quad.bl.y - quad.tl.y) + (quad.br.y - quad.tr.y)) * 0.5;
+  var sampleR = Math.max(4, Math.round(Math.min(gridW / 48, gridH / 25)));
+  var snapRange = Math.max(1, Math.round(sampleR * 0.5));
+
+  var answers = Array(MAX_Q).fill('');
+  var alerts = [];
+  var previewCircles = [];
+
+  for (var colBlock = 0; colBlock < 3; colBlock++) {
+    for (var r = 0; r < 12; r++) {
+      var qIdx = colBlock * 12 + r;
+      if (qIdx >= totalQ) continue;
+      var v = ROW_Y_12[r];
+      var scores = [];
+
+      for (var c = 0; c < 5; c++) {
+        var u = COL_X_3BLOCKS[colBlock][c];
+        var pt = projectPoint(H, u, v);
+        var baseX = Math.round(pt.x), baseY = Math.round(pt.y);
+        var bestRatio = -1, bestX = baseX, bestY = baseY;
+
+        for (var oy = -snapRange; oy <= snapRange; oy += 1) {
+          for (var ox = -snapRange; ox <= snapRange; ox += 1) {
+            var cx = baseX + ox, cy = baseY + oy;
+            var darkCount = 0, totalPix = 0;
+            for (var dy = -sampleR; dy <= sampleR; dy++) {
+              for (var dx = -sampleR; dx <= sampleR; dx++) {
+                if (dx * dx + dy * dy <= sampleR * sampleR) {
+                  var sx2 = cx + dx, sy2 = cy + dy;
+                  if (sx2 >= 0 && sx2 < w && sy2 >= 0 && sy2 < h) {
+                    totalPix++;
+                    if (bin[sy2 * w + sx2]) darkCount++;
+                  }
+                }
+              }
+            }
+            var ratio = totalPix > 0 ? darkCount / totalPix : 0;
+            if (ratio > bestRatio) { bestRatio = ratio; bestX = cx; bestY = cy; }
+          }
+        }
+        scores.push({ opt: OPTS[c], ratio: bestRatio, x: bestX, y: bestY });
+      }
+
+      var sorted = scores.slice().sort(function(a, b) { return b.ratio - a.ratio; });
+      var best = sorted[0], second = sorted[1];
+      var chosen = 'BRANCO';
+      if (best.ratio >= 0.46 && (best.ratio - second.ratio) >= 0.13) {
+        chosen = best.opt;
+      } else if (best.ratio >= 0.46 && second.ratio >= 0.42) {
+        chosen = 'DUPLA';
+        alerts.push('Q' + pad2(qIdx + 1) + ' (Dupla?)');
+      } else if (best.ratio >= 0.37 && (best.ratio - second.ratio) >= 0.11) {
+        chosen = best.opt;
+        alerts.push('Q' + pad2(qIdx + 1) + ' (Fraca)');
+      }
+
+      answers[qIdx] = chosen;
+      for (var k = 0; k < scores.length; k++) {
+        previewCircles.push({ x: scores[k].x, y: scores[k].y, r: sampleR, active: scores[k].opt === chosen });
+      }
+    }
+  }
+
+  renderOmrPreview(workCanvas, quad, previewCircles);
+  return { answers: answers, alerts: alerts };
+}
+
+// ==================== SCANNER AO VIVO ====================
+async function startLiveScanner() {
+  var wrap = document.getElementById('liveWrap');
+  var video = document.getElementById('liveVideo');
+  var hud = document.getElementById('liveHud');
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showMsg('liveMsg', '⚠️ Câmera ao vivo bloqueada neste modo de abertura. Use a aba <strong>Foto / Galeria</strong> ou hospede no GitHub Pages (HTTPS).', 'err');
+    return;
+  }
+
+  try {
+    stopLiveScanner();
+    var stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    wrap.style.display = 'block';
+    liveScanner.stream = stream;
+    liveScanner.stableHits = 0;
+    liveScanner.cooldown = 0;
+
+    var sel = document.getElementById('liveSelect');
+    var st = state.students[parseInt(sel.value, 10) || 0];
+    hud.textContent = 'Mirando: ' + (st ? st.name : 'Estudante');
+
+    liveScanner.timer = setInterval(scanLiveVideoTick, 340);
+  } catch (err) {
+    showMsg('liveMsg', '⚠️ Erro na câmera: ' + err.message + '. Use <strong>Foto / Galeria</strong>.', 'err');
+  }
+}
+
+function stopLiveScanner() {
+  if (liveScanner.timer) { clearInterval(liveScanner.timer); liveScanner.timer = null; }
+  if (liveScanner.stream) {
+    liveScanner.stream.getTracks().forEach(function(t) { t.stop(); });
+    liveScanner.stream = null;
+  }
+  var wrap = document.getElementById('liveWrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+function scanLiveVideoTick() {
+  if (liveScanner.cooldown > 0) { liveScanner.cooldown--; return; }
+  var video = document.getElementById('liveVideo');
+  if (!video || video.readyState < 2 || !video.videoWidth) return;
+
+  var scale = Math.min(1, 760 / Math.max(video.videoWidth, video.videoHeight));
+  var w = Math.round(video.videoWidth * scale), h = Math.round(video.videoHeight * scale);
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(video, 0, 0, w, h);
+
+  var det = extractBinaryAndBlobs(c);
+  var hud = document.getElementById('liveHud');
+  if (!det.quad) { liveScanner.stableHits = 0; return; }
+
+  var sig = Math.round(det.quad.tl.x / 18) + ':' + Math.round(det.quad.br.y / 18);
+  if (sig === liveScanner.lastSig) liveScanner.stableHits++;
+  else { liveScanner.stableHits = 1; liveScanner.lastSig = sig; }
+
+  hud.textContent = 'Âncoras travadas (' + liveScanner.stableHits + '/2)... segure firme!';
+  if (liveScanner.stableHits >= 2) {
+    liveScanner.stableHits = 0;
+    liveScanner.cooldown = 6;
+    commitScannedCanvas(c, det, true);
+  }
+}
+
+function captureFrameNow() {
+  var video = document.getElementById('liveVideo');
+  if (!video || !video.videoWidth) return;
+  var scale = Math.min(1, 920 / Math.max(video.videoWidth, video.videoHeight));
+  var w = Math.round(video.videoWidth * scale), h = Math.round(video.videoHeight * scale);
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(video, 0, 0, w, h);
+  var det = extractBinaryAndBlobs(c);
+  commitScannedCanvas(c, det, false);
+}
+
+function commitScannedCanvas(canvas, det, autoAdvance) {
+  var sel = document.getElementById('liveSelect');
+  var stIdx = parseInt(sel.value, 10) || 0;
+  var st = state.students[stIdx];
+  var hud = document.getElementById('liveHud');
+
+  omrSession = { canvas: canvas, bin: det.bin, w: canvas.width, h: canvas.height, studentIdx: stIdx, manualPts: [] };
+  if (st) st.photo = makeEvidenceThumbnail(canvas);
+
+  if (!det.quad) {
+    showRawPreviewForManual(canvas);
+    showMsg('liveMsg', '⚠️ Âncoras não detectadas. Toque em <strong>Ajustar 4 Cantos Manualmente</strong> abaixo.', 'err');
+    return;
+  }
+
+  var res = decode36WithHomography(canvas, det.bin, det.quad);
+  if (st) { st.ans = res.answers; st.alerts = res.alerts; }
+  playBeep();
+  saveState();
+  refreshAllViews();
+
+  var infoTxt = '<strong>' + (st ? st.name : 'Cartão') + '</strong> lido (36Q) + foto salva!';
+  if (res.alerts.length > 0) infoTxt += ' ⚠️ Conferir: ' + res.alerts.slice(0, 4).join(', ');
+  showMsg('liveMsg', infoTxt, 'ok');
+
+  if (autoAdvance && stIdx + 1 < state.students.length) {
+    sel.value = String(stIdx + 1);
+    if (hud) hud.textContent = 'Lido! Próximo: ' + state.students[stIdx + 1].name;
+  } else if (hud) {
+    hud.textContent = 'Último estudante da lista concluído!';
+  }
+}
+
+// ==================== FOTO / GALERIA ====================
+function handleOmrFiles(evt) {
+  var files = evt.target.files;
+  if (!files || files.length === 0) return;
+  var startIdx = parseInt(document.getElementById('startSelect').value, 10) || 0;
+  showMsg('omrMsg', 'Processando ' + files.length + ' cartão(ões) de 36 questões...', 'info');
+  processOmrBatch(Array.from(files), startIdx, 0, [], []);
+}
+
+function processOmrBatch(files, startIdx, idx, okList, warnList) {
+  if (idx >= files.length) {
+    saveState();
+    refreshAllViews();
+    var summary = '<strong>Leitura concluída:</strong> ' + okList.length + '/' + files.length + ' cartão(ões) processado(s).';
+    if (warnList.length > 0) summary += '<br><span style="color:#be185d;">⚠️ Conferir: ' + warnList.join(' | ') + '</span>';
+    showMsg('omrMsg', summary, warnList.length > 0 ? 'info' : 'ok');
+    return;
+  }
+  var studentIdx = startIdx + idx;
+  if (studentIdx >= state.students.length) {
+    warnList.push('Foto ' + (idx + 1) + ': sem estudante na lista');
+    processOmrBatch(files, startIdx, idx + 1, okList, warnList);
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var maxDim = 980;
+      var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+      var det = extractBinaryAndBlobs(c);
+      omrSession = { canvas: c, bin: det.bin, w: w, h: h, studentIdx: studentIdx, manualPts: [] };
+      var st = state.students[studentIdx];
+      st.photo = makeEvidenceThumbnail(c);
+
+      if (!det.quad) {
+        showRawPreviewForManual(c);
+        warnList.push(st.name + ' (ajuste os 4 cantos)');
+      } else {
+        var res = decode36WithHomography(c, det.bin, det.quad);
+        st.ans = res.answers;
+        st.alerts = res.alerts;
+        okList.push(st.name);
+        if (res.alerts.length > 0) warnList.push(st.name + ': ' + res.alerts.length + ' alerta(s)');
+      }
+      processOmrBatch(files, startIdx, idx + 1, okList, warnList);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(files[idx]);
+}
+
+function showRawPreviewForManual(srcCanvas) {
+  var wrap = document.getElementById('omrPreviewWrap');
+  var out = document.getElementById('omrCanvas');
+  out.width = srcCanvas.width; out.height = srcCanvas.height;
+  out.getContext('2d').drawImage(srcCanvas, 0, 0);
+  wrap.style.display = 'block';
+  document.getElementById('omrLegend').textContent = '⚠️ Toque abaixo e marque os 4 quadrados pretos da grade';
+}
+
+function startManualCorners() {
+  if (!omrSession.canvas) return;
+  omrSession.manualPts = [];
+  var out = document.getElementById('omrCanvas');
+  out.width = omrSession.w; out.height = omrSession.h;
+  out.getContext('2d').drawImage(omrSession.canvas, 0, 0);
+  document.getElementById('omrLegend').innerHTML = 'Toque nos <strong>4 quadrados pretos</strong> (1/4)';
+}
+
+function handleCanvasTap(evt) {
+  if (!omrSession.canvas) return;
+  var out = document.getElementById('omrCanvas');
+  var rect = out.getBoundingClientRect();
+  var x = ((evt.clientX - rect.left) / rect.width) * omrSession.w;
+  var y = ((evt.clientY - rect.top) / rect.height) * omrSession.h;
+
+  omrSession.manualPts.push({ x: x, y: y });
+  var ctx = out.getContext('2d');
+  ctx.fillStyle = '#ec4899';
+  ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+
+  if (omrSession.manualPts.length < 4) {
+    document.getElementById('omrLegend').innerHTML = 'Toque nos <strong>4 quadrados pretos</strong> (' + (omrSession.manualPts.length + 1) + '/4)';
+    return;
+  }
+
+  var quad = sortFourCorners(omrSession.manualPts);
+  omrSession.manualPts = [];
+  var res = decode36WithHomography(omrSession.canvas, omrSession.bin, quad);
+  var st = state.students[omrSession.studentIdx];
+  if (st) {
+    st.ans = res.answers; st.alerts = res.alerts;
+    playBeep(); saveState(); refreshAllViews();
+    showMsg('omrMsg', '<strong>Alinhamento concluído</strong> para <strong>' + st.name + '</strong>!', 'ok');
+  }
+}
+
+function renderOmrPreview(srcCanvas, quad, circles) {
+  var wrap = document.getElementById('omrPreviewWrap');
+  var out = document.getElementById('omrCanvas');
+  out.width = srcCanvas.width; out.height = srcCanvas.height;
+  var ctx = out.getContext('2d');
+  ctx.drawImage(srcCanvas, 0, 0);
+
+  ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(quad.tl.x, quad.tl.y); ctx.lineTo(quad.tr.x, quad.tr.y);
+  ctx.lineTo(quad.br.x, quad.br.y); ctx.lineTo(quad.bl.x, quad.bl.y);
+  ctx.closePath(); ctx.stroke();
+
+  for (var i = 0; i < circles.length; i++) {
+    var c = circles[i];
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.strokeStyle = c.active ? '#f472b6' : 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = c.active ? 2.4 : 0.9;
+    ctx.stroke();
+  }
+  wrap.style.display = 'block';
+  document.getElementById('omrLegend').textContent = 'Grade 3×12 alinhada • Foto salva para auditoria';
+}
+
+// ==================== TECLADO RÁPIDO (36Q) ====================
+function renderKeypad() {
+  var totalQ = getTotalConfiguredQ();
+  var stIdx = keypadState.studentIdx;
+  if (stIdx >= state.students.length) stIdx = 0;
+  keypadState.studentIdx = stIdx;
+
+  var sel = document.getElementById('keypadStudent');
+  if (sel) sel.value = String(stIdx);
+  var strip = document.getElementById('keypadStrip');
+  if (!strip || !state.students[stIdx]) return;
+
+  var st = state.students[stIdx];
+  var cursor = Math.min(keypadState.qIdx, Math.max(0, totalQ - 1));
+  keypadState.qIdx = cursor;
+
+  var html = '';
+  for (var q = 0; q < MAX_Q; q++) {
+    var active = q < totalQ;
+    var val = active ? (st.ans[q] || '·') : '—';
+    var shortVal = val === 'BRANCO' ? '—' : val;
+    var cls = 'strip-cell';
+    if (!active) cls += ' inactive-cell';
+    else if (q === cursor) cls += ' cursor';
+    else if (state.key[q] && (st.ans[q] || state.key[q] === 'ANULADA')) {
+      cls += (isQuestionHit(st.ans[q], state.key[q]) ? ' ok' : ' err');
+    }
+    var clickAttr = active ? (' onclick="setKeypadCursor(' + q + ')"') : '';
+    html += '<div class="' + cls + '"' + clickAttr + '>'
+          + '<span class="q-lbl">Q' + pad2(q + 1) + '</span>'
+          + '<span class="q-val">' + shortVal + '</span></div>';
+  }
+  strip.innerHTML = html;
+}
+
+function selectKeypadStudent() {
+  keypadState.studentIdx = parseInt(document.getElementById('keypadStudent').value, 10) || 0;
+  keypadState.qIdx = 0;
+  renderKeypad();
+}
+
+function stepKeypadStudent(delta) {
+  var next = Math.max(0, Math.min(state.students.length - 1, keypadState.studentIdx + delta));
+  keypadState.studentIdx = next;
+  keypadState.qIdx = 0;
+  renderKeypad();
+}
+
+function setKeypadCursor(qIdx) {
+  keypadState.qIdx = qIdx;
+  renderKeypad();
+}
+
+function pressKeypad(opt) {
+  var totalQ = getTotalConfiguredQ();
+  var stIdx = keypadState.studentIdx;
+  var qIdx = keypadState.qIdx;
+  var st = state.students[stIdx];
+  if (!st || totalQ === 0) return;
+
+  st.ans[qIdx] = opt;
+  if (qIdx + 1 < totalQ) {
+    keypadState.qIdx = qIdx + 1;
+  } else if (stIdx + 1 < state.students.length) {
+    keypadState.studentIdx = stIdx + 1;
+    keypadState.qIdx = 0;
+  }
+  saveState();
+  refreshAllViews();
+  renderKeypad();
+}
+
+function backspaceKeypad() {
+  var st = state.students[keypadState.studentIdx];
+  if (!st) return;
+  var prev = Math.max(0, keypadState.qIdx - 1);
+  st.ans[prev] = '';
+  keypadState.qIdx = prev;
+  saveState();
+  refreshAllViews();
+  renderKeypad();
+}
+
+function clearStudentAnswers() {
+  var st = state.students[keypadState.studentIdx];
+  if (!st) return;
+  st.ans = Array(MAX_Q).fill('');
+  st.alerts = [];
+  st.photo = '';
+  keypadState.qIdx = 0;
+  saveState();
+  refreshAllViews();
+  renderKeypad();
+}
+
+// ==================== BOLETINS & TERMÔMETRO ====================
+function refreshAllViews() {
+  document.getElementById('studentCountBadge').textContent = state.students.length + ' alunos';
+  var totalQ = getTotalConfiguredQ();
+
+  var selectIds = ['liveSelect', 'startSelect', 'keypadStudent'];
+  var optionsHtml = state.students.map(function(st, i) {
+    return '<option value="' + i + '">' + st.name + '</option>';
+  }).join('');
+  for (var s = 0; s < selectIds.length; s++) {
+    var sel = document.getElementById(selectIds[s]);
+    if (sel) {
+      var prev = sel.value;
+      sel.innerHTML = optionsHtml;
+      if (prev && parseInt(prev, 10) < state.students.length) sel.value = prev;
+    }
+  }
+
+  var sumAvg = 0, gradedCount = 0, maxHits = 0;
+  var itemHits = Array(MAX_Q).fill(0);
+  var listHtml = '';
+
+  for (var i = 0; i < state.students.length; i++) {
+    var st = state.students[i];
+    var res = calcSimulado(st);
+
+    if (res.hasAny && totalQ > 0) {
+      gradedCount++;
+      sumAvg += res.generalGrade;
+      if (res.totalHits > maxHits) maxHits = res.totalHits;
+      for (var q = 0; q < totalQ; q++) if (res.itemCorrect[q]) itemHits[q]++;
+    }
+
+    var photoTag = st.photo ? ' <span class="photo-badge">Foto</span>' : '';
+    var alertBadge = (st.alerts && st.alerts.length > 0) ? ' • ⚠️ ' + st.alerts.length + ' alerta(s)' : '';
+    var subText = res.hasAny
+      ? ('Acertos: ' + res.totalHits + '/' + totalQ + ' • Nota Geral: ' + fmt1(res.generalGrade) + alertBadge)
+      : 'Aguardando leitura';
+
+    var pills = res.blockResults.filter(function(b) { return b.count > 0; }).map(function(b) {
+      var cls = 'grade-pill';
+      if (b.grade >= 10) cls += ' max';
+      else if (b.grade >= 6) cls += ' pass';
+      else cls += ' fail';
+      return '<span class="' + cls + '">' + b.code + ': ' + b.hits + '/' + b.count + ' (' + fmt1(b.grade) + ')</span>';
+    }).join('');
+
+    listHtml += '<div class="student-item' + (alertBadge ? ' has-alert' : '') + '" onclick="openEditModal(' + i + ')">'
+      + '<div style="min-width:0;flex:1;">'
+      + '<div class="student-name">' + st.name + photoTag + '</div>'
+      + '<div class="student-sub">' + subText + '</div>'
+      + '<div class="badges-row">' + pills + '</div>'
+      + '</div><span class="btn btn-soft btn-sm">Editar</span></div>';
+  }
+
+  document.getElementById('statAvg').textContent = gradedCount > 0 ? fmt1(sumAvg / gradedCount) : '0,0';
+  document.getElementById('statMax').textContent = maxHits + '/' + totalQ;
+  document.getElementById('statGraded').textContent = gradedCount + '/' + state.students.length;
+  document.getElementById('studentsResultsList').innerHTML = listHtml;
+
+  var thermoEl = document.getElementById('thermometerList');
+  if (gradedCount === 0 || totalQ === 0) {
+    thermoEl.textContent = 'Lance os cartões para visualizar os itens críticos (< 50% de acerto).';
+  } else {
+    var critical = [];
+    for (var q2 = 0; q2 < totalQ; q2++) {
+      var pct = Math.round((itemHits[q2] / gradedCount) * 100);
+      if (pct < 50) {
+        var dInfo = getDisciplineForQuestion(q2);
+        var tag = dInfo ? dInfo.code : 'Q';
+        critical.push('<strong>Q' + pad2(q2 + 1) + ' (' + tag + ')</strong>: ' + pct + '%');
+      }
+    }
+    thermoEl.innerHTML = critical.length > 0 ? critical.join('  •  ') : 'Nenhuma questão abaixo de 50% de acerto!';
+  }
+}
+
+// ==================== MODAL DE CONFERÊNCIA ====================
+function openEditModal(studentIdx) {
+  modalContext = { studentIdx: studentIdx };
+  var st = state.students[studentIdx];
+  var totalQ = getTotalConfiguredQ();
+  document.getElementById('modalStudentName').textContent = st.name;
+  document.getElementById('modalAlertText').textContent = (st.alerts && st.alerts.length) ? ('⚠️ Alertas: ' + st.alerts.join(', ')) : '';
+
+  var photoBox = document.getElementById('modalPhotoBox');
+  var photoImg = document.getElementById('modalPhotoImg');
+  if (st.photo) { photoImg.src = st.photo; photoBox.style.display = 'block'; }
+  else { photoBox.style.display = 'none'; }
+
+  var html = '';
+  for (var q = 0; q < totalQ; q++) {
+    var dInfo = getDisciplineForQuestion(q);
+    var tag = dInfo ? dInfo.code : '';
+    var keyHint = state.key[q] ? ('Gab: ' + state.key[q]) : '';
+    html += '<div class="q-row"><span class="q-num" style="width:115px;">Q' + pad2(q + 1) + ' (' + tag + ')<br><small style="color:var(--muted);font-weight:600;">' + keyHint + '</small></span><div class="opt-group">';
+    for (var o = 0; o < OPTS.length; o++) {
+      var opt = OPTS[o];
+      var sel = (st.ans[q] === opt) ? ' selected' : '';
+      html += '<button type="button" class="opt-btn' + sel + '" onclick="toggleModalAns(' + q + ',\'' + opt + '\')">' + opt + '</button>';
+    }
+    html += '</div></div>';
+  }
+  document.getElementById('modalQuestionsList').innerHTML = html;
+  document.getElementById('editModal').classList.add('open');
+}
+
+function toggleModalAns(qIdx, opt) {
+  var st = state.students[modalContext.studentIdx];
+  st.ans[qIdx] = (st.ans[qIdx] === opt) ? '' : opt;
+  saveState();
+  openEditModal(modalContext.studentIdx);
+  refreshAllViews();
+}
+
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
+
+// ==================== SIMULAÇÃO TRI & DETECTOR DE CHUTE (3PL) ====================
+function computeTRIData() {
+  var numQ = getTotalConfiguredQ();
+  if (numQ === 0) return null;
+
+  var activeStudents = state.students.map(function(st, idx) {
+    return { idx: idx, st: st, res: calcSimulado(st) };
+  }).filter(function(item) { return item.res.hasAny; });
+
+  if (activeStudents.length < 2) return null;
+
+  var N = activeStudents.length;
+  var cParam = 0.20;
+  var D = 1.7;
+  var sorted = activeStudents.slice().sort(function(a, b) { return b.res.totalHits - a.res.totalHits; });
+  var kGroup = Math.max(1, Math.floor(N * 0.35));
+
+  var items = [];
+  for (var j = 0; j < numQ; j++) {
+    var hitsAll = 0;
+    for (var i = 0; i < N; i++) if (activeStudents[i].res.itemCorrect[j]) hitsAll++;
+    var pAll = Math.min(0.95, Math.max(0.22, hitsAll / N));
+    var pStar = Math.min(0.94, Math.max(0.06, (pAll - cParam) / (1 - cParam)));
+    var b = Math.max(-2.5, Math.min(2.5, -Math.log(pStar / (1 - pStar)) / D));
+
+    var topHits = 0, botHits = 0;
+    for (var t = 0; t < kGroup; t++) {
+      if (sorted[t].res.itemCorrect[j]) topHits++;
+      if (sorted[N - 1 - t].res.itemCorrect[j]) botHits++;
+    }
+    var discIndex = (topHits - botHits) / kGroup;
+    var a = Math.max(0.65, Math.min(2.2, 0.85 + discIndex * 1.35));
+    var dInfo = getDisciplineForQuestion(j);
+
+    items.push({
+      q: j + 1,
+      qIdx: j,
+      disc: dInfo ? dInfo.name : 'Geral',
+      code: dInfo ? dInfo.code : 'DSC',
+      key: state.key[j] || '-',
+      hits: hitsAll,
+      pPct: Math.round((hitsAll / N) * 100),
+      a: a,
+      b: b,
+      c: cParam
+    });
+  }
+
+  var quad = [];
+  for (var q = -35; q <= 35; q++) {
+    var th = q * 0.1;
+    quad.push({ th: th, prior: Math.exp(-0.5 * th * th) });
+  }
+
+  var scores = [];
+  for (var s = 0; s < activeStudents.length; s++) {
+    var uVec = activeStudents[s].res.itemCorrect.slice(0, numQ);
+    var num = 0, num2 = 0, den = 0;
+    for (var g = 0; g < quad.length; g++) {
+      var theta = quad[g].th;
+      var lik = quad[g].prior;
+      for (var it = 0; it < numQ; it++) {
+        var P = cParam + (1 - cParam) / (1 + Math.exp(-D * items[it].a * (theta - items[it].b)));
+        lik *= uVec[it] ? P : (1 - P);
+      }
+      num += theta * lik;
+      num2 += (theta * theta) * lik;
+      den += lik;
+    }
+    var thetaHat = den > 0 ? (num / den) : 0;
+    var variance = den > 0 ? Math.max(0.01, (num2 / den) - (thetaHat * thetaHat)) : 0.5;
+    var epTheta = Math.sqrt(variance);
+    var enemScore = Math.round(500 + 100 * thetaHat);
+    var tri0to10 = Math.round(Math.max(0, Math.min(10, 5.0 + 2.5 * thetaHat)) * 100) / 100;
+    var tct0to10 = Math.round(((activeStudents[s].res.totalHits / numQ) * 10) * 100) / 100;
+    var diffVal = Math.round((tri0to10 - tct0to10) * 100) / 100;
+
+    var missedEasy = false, hitHard = false;
+    for (var m = 0; m < numQ; m++) {
+      if (!uVec[m] && items[m].pPct >= 70) missedEasy = true;
+      if (uVec[m] && items[m].pPct <= 35) hitHard = true;
+    }
+
+    var coherence = 'Coerente';
+    if (activeStudents[s].res.totalHits > 0 && activeStudents[s].res.totalHits < numQ) {
+      if (diffVal <= -0.85 || (diffVal <= -0.55 && epTheta >= 0.72 && missedEasy && hitHard)) {
+        coherence = 'Provável Chute';
+      } else if (diffVal <= -0.50 || (epTheta >= 0.75 && missedEasy && hitHard)) {
+        coherence = 'Padrão Inconsistente';
+      }
+    }
+
+    scores.push({
+      st: activeStudents[s].st,
+      name: activeStudents[s].st.name,
+      hits: activeStudents[s].res.totalHits,
+      numQ: numQ,
+      tct: tct0to10,
+      theta: thetaHat,
+      ep: epTheta,
+      enem: enemScore,
+      tri10: tri0to10,
+      diff: diffVal,
+      coherence: coherence,
+      uVec: uVec
+    });
+  }
+
+  var byTri = scores.slice().sort(function(a, b) { return b.theta - a.theta; });
+  var byTct = scores.slice().sort(function(a, b) { return b.hits - a.hits; });
+  for (var k = 0; k < scores.length; k++) {
+    scores[k].rankTri = byTri.findIndex(function(x) { return x.name === scores[k].name; }) + 1;
+    scores[k].rankTct = byTct.findIndex(function(x) { return x.name === scores[k].name; }) + 1;
+  }
+
+  state.triCache = { items: items, scores: scores };
+  return state.triCache;
+}
+
+function runTRI() {
+  var data = computeTRIData();
+  if (!data) {
+    showMsg('triMsg', '⚠️ Garanta pelo menos 2 cartões lançados para calibrar os itens.', 'err');
+    return;
+  }
+  var items = data.items, scores = data.scores;
+
+  var sHtml = '<tr><th>Estudante</th><th>Ac.</th><th>TCT</th><th>ENEM</th><th>TRI</th><th>Coerência / Chute</th></tr>';
+  for (var y = 0; y < scores.length; y++) {
+    var coh = scores[y].coherence;
+    var badgeStyle = coh === 'Provável Chute'
+      ? 'background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:6px;font-weight:800;font-size:11px;'
+      : (coh === 'Padrão Inconsistente'
+          ? 'background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-weight:800;font-size:11px;'
+          : 'background:#dcfce7;color:#166534;padding:2px 6px;border-radius:6px;font-weight:700;font-size:11px;');
+    sHtml += '<tr><td><strong>' + scores[y].name + '</strong></td>'
+           + '<td>' + scores[y].hits + '/' + scores[y].numQ + '</td>'
+           + '<td>' + scores[y].tct.toFixed(2).replace('.', ',') + '</td>'
+           + '<td><strong>' + scores[y].enem + '</strong></td>'
+           + '<td>' + scores[y].tri10.toFixed(2).replace('.', ',') + '</td>'
+           + '<td><span style="' + badgeStyle + '">' + coh + '</span></td></tr>';
+  }
+  document.getElementById('triScoresTable').innerHTML = sHtml;
+  document.getElementById('triScoresCard').style.display = 'block';
+
+  var iHtml = '<tr><th>Item</th><th>Matéria</th><th>Acerto</th><th>Discrim. (a)</th><th>Dific. (b)</th></tr>';
+  for (var x = 0; x < items.length; x++) {
+    iHtml += '<tr><td><strong>Q' + pad2(items[x].q) + '</strong></td>'
+           + '<td>' + items[x].disc + '</td>'
+           + '<td>' + items[x].pPct + '%</td>'
+           + '<td>' + items[x].a.toFixed(2) + '</td>'
+           + '<td>' + items[x].b.toFixed(2) + '</td></tr>';
+  }
+  document.getElementById('triItemsTable').innerHTML = iHtml;
+  document.getElementById('triItemsCard').style.display = 'block';
+  showMsg('triMsg', 'Simulação TRI 3PL concluída para ' + scores.length + ' estudantes.', 'ok');
+}
+
+// ==================== DETECTOR DE POSSÍVEL COLA (SIMILARIDADE N x N) ====================
+function computeCheatPairs() {
+  var numQ = getTotalConfiguredQ();
+  if (numQ === 0) return [];
+
+  var validStudents = state.students.map(function(st) {
+    return { st: st, res: calcSimulado(st) };
+  }).filter(function(item) { return item.res.hasAny; });
+
+  var pairs = [];
+  for (var i = 0; i < validStudents.length; i++) {
+    for (var j = i + 1; j < validStudents.length; j++) {
+      var A = validStudents[i], B = validStudents[j];
+      var exactMatches = 0;
+      var sharedWrongExact = 0;
+      var totalWrongUnion = 0;
+      var maxStreak = 0, curStreak = 0;
+      var details = [];
+
+      for (var q = 0; q < numQ; q++) {
+        var ansA = A.st.ans[q] || 'BRANCO';
+        var ansB = B.st.ans[q] || 'BRANCO';
+        var hitA = A.res.itemCorrect[q];
+        var hitB = B.res.itemCorrect[q];
+        var isSame = (ansA === ansB && ansA !== 'BRANCO' && ansA !== 'DUPLA');
+
+        if (isSame) {
+          exactMatches++;
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+        } else {
+          curStreak = 0;
+        }
+
+        if (!hitA || !hitB) {
+          totalWrongUnion++;
+          if (!hitA && !hitB && isSame) {
+            sharedWrongExact++;
+          }
+        }
+
+        details.push({
+          q: q + 1,
+          ansA: ansA === 'BRANCO' ? '—' : ansA,
+          ansB: ansB === 'BRANCO' ? '—' : ansB,
+          type: (!hitA && !hitB && isSame) ? 'same-err' : ((hitA && hitB && isSame) ? 'same-ok' : 'diff')
+        });
+      }
+
+      var overallPct = Math.round((exactMatches / numQ) * 100);
+      var wrongMatchPct = totalWrongUnion > 0 ? Math.round((sharedWrongExact / totalWrongUnion) * 100) : 0;
+
+      // Índice de Suspeita: prioriza erros idênticos compartilhados + sequências contínuas
+      if ((sharedWrongExact >= 3 && wrongMatchPct >= 45) || (overallPct >= 82 && totalWrongUnion >= 3) || maxStreak >= 7) {
+        var level = (wrongMatchPct >= 65 || (sharedWrongExact >= 5 && overallPct >= 75) || maxStreak >= 9) ? 'ALTA' : 'MODERADA';
+        var direction = 'Bidirecional / Indeterminado';
+        if (A.res.totalHits - B.res.totalHits >= 3) direction = 'Provável cópia: ' + B.st.name + ' ← ' + A.st.name;
+        else if (B.res.totalHits - A.res.totalHits >= 3) direction = 'Provável cópia: ' + A.st.name + ' ← ' + B.st.name;
+
+        pairs.push({
+          nameA: A.st.name,
+          nameB: B.st.name,
+          hitsA: A.res.totalHits,
+          hitsB: B.res.totalHits,
+          numQ: numQ,
+          exactMatches: exactMatches,
+          overallPct: overallPct,
+          sharedWrongExact: sharedWrongExact,
+          totalWrongUnion: totalWrongUnion,
+          wrongMatchPct: wrongMatchPct,
+          maxStreak: maxStreak,
+          level: level,
+          direction: direction,
+          details: details
+        });
+      }
+    }
+  }
+
+  pairs.sort(function(a, b) {
+    if (b.wrongMatchPct !== a.wrongMatchPct) return b.wrongMatchPct - a.wrongMatchPct;
+    return b.overallPct - a.overallPct;
+  });
+  return pairs;
+}
+
+function runCheatDetector() {
+  var numQ = getTotalConfiguredQ();
+  var validCount = state.students.filter(function(st) { return calcSimulado(st).hasAny; }).length;
+  if (validCount < 2 || numQ === 0) {
+    showMsg('cheatMsg', '⚠️ Lance pelo menos 2 cartões para executar o cruzamento de similaridade.', 'err');
+    return;
+  }
+
+  var pairs = computeCheatPairs();
+  var card = document.getElementById('cheatResultsCard');
+  var list = document.getElementById('cheatPairsList');
+  document.getElementById('cheatPairsBadge').textContent = pairs.length + ' par(es) sinalizado(s)';
+  card.style.display = 'block';
+
+  if (pairs.length === 0) {
+    showMsg('cheatMsg', 'Nenhuma coincidência anômala de erros detectada entre os ' + validCount + ' cartões analisados.', 'ok');
+    list.innerHTML = '<p class="card-desc">Todos os pares estão dentro da variação estatística esperada.</p>';
+    return;
+  }
+
+  showMsg('cheatMsg', '⚠️ Foram identificados <strong>' + pairs.length + ' par(es)</strong> com alta coincidência de respostas/erros. Toque em um par para abrir o Raio-X questão a questão.', 'info');
+
+  var html = '';
+  for (var i = 0; i < pairs.length; i++) {
+    var p = pairs[i];
+    var isHigh = p.level === 'ALTA';
+    var xrayCells = p.details.map(function(d) {
+      return '<div class="xray-cell ' + d.type + '"><strong>Q' + pad2(d.q) + '</strong><br>' + d.ansA + '×' + d.ansB + '</div>';
+    }).join('');
+
+    html += '<div class="cheat-pair-card' + (isHigh ? '' : ' warn-med') + '">'
+      + '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">'
+      +   '<div>'
+      +     '<div style="font-weight:900;font-size:13.5px;color:#111827;">' + p.nameA + ' (' + p.hitsA + '/' + p.numQ + ') × ' + p.nameB + ' (' + p.hitsB + '/' + p.numQ + ')</div>'
+      +     '<div style="font-size:11.5px;color:#374151;margin-top:2px;"><strong>' + p.sharedWrongExact + '/' + p.totalWrongUnion + ' erros idênticos (' + p.wrongMatchPct + '%)</strong> • Igualdade geral: ' + p.overallPct + '% • Maior sequência: ' + p.maxStreak + ' itens</div>'
+      +     '<div style="font-size:11px;font-weight:700;color:#be185d;margin-top:2px;">' + p.direction + '</div>'
+      +   '</div>'
+      +   '<span style="font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:6px;background:' + (isHigh ? '#dc2626;color:#fff;' : '#f59e0b;color:#fff;') + '">' + p.level + '</span>'
+      + '</div>'
+      + '<details style="margin-top:8px;">'
+      +   '<summary style="font-size:11.5px;font-weight:800;color:#be185d;cursor:pointer;">Ver Raio-X Lado a Lado (Vermelho = Mesmo Erro)</summary>'
+      +   '<div class="xray-grid">' + xrayCells + '</div>'
+      + '</details>'
+      + '</div>';
+  }
+  list.innerHTML = html;
+}
+
+// ==================== GERADOR NATIVO DE EXCEL (.XLSX) 100% OFFLINE ====================
+var CRC_TABLE = (function() {
+  var tbl = new Uint32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[n] = c;
+  }
+  return tbl;
+})();
+
+function crc32(bytes) {
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function strToUtf8(str) { return new TextEncoder().encode(str); }
+
+function base64ToBytes(dataUrl) {
+  var b64 = dataUrl.split(',')[1] || '';
+  var binStr = atob(b64);
+  var out = new Uint8Array(binStr.length);
+  for (var i = 0; i < binStr.length; i++) out[i] = binStr.charCodeAt(i);
+  return out;
+}
+
+function buildZipBlob(files) {
+  var localParts = [], centralParts = [], offset = 0;
+  for (var i = 0; i < files.length; i++) {
+    var nameBytes = strToUtf8(files[i].name);
+    var dataBytes = files[i].data;
+    var crc = crc32(dataBytes);
+    var size = dataBytes.length;
+
+    var lh = new Uint8Array(30 + nameBytes.length);
+    var dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, size, true); dv.setUint32(22, size, true);
+    dv.setUint16(26, nameBytes.length, true); lh.set(nameBytes, 30);
+    localParts.push(lh, dataBytes);
+
+    var cd = new Uint8Array(46 + nameBytes.length);
+    var cdv = new DataView(cd.buffer);
+    cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true); cdv.setUint16(8, 0x0800, true);
+    cdv.setUint32(16, crc, true); cdv.setUint32(20, size, true); cdv.setUint32(24, size, true);
+    cdv.setUint16(28, nameBytes.length, true); cdv.setUint32(42, offset, true); cd.set(nameBytes, 46);
+    centralParts.push(cd);
+    offset += lh.length + size;
+  }
+  var cdSize = centralParts.reduce(function(acc, p) { return acc + p.length; }, 0);
+  var eocd = new Uint8Array(22);
+  var edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true); edv.setUint16(8, files.length, true); edv.setUint16(10, files.length, true);
+  edv.setUint32(12, cdSize, true); edv.setUint32(16, offset, true);
+  return new Blob(localParts.concat(centralParts, [eocd]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+function xmlEsc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function colLetter(idx1) {
+  var s = '';
+  while (idx1 > 0) {
+    var m = (idx1 - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    idx1 = Math.floor((idx1 - 1) / 26);
+  }
+  return s;
+}
+
+function cellStr(colIdx, rowIdx, val, styleIdx) {
+  return '<c r="' + colLetter(colIdx) + rowIdx + '" s="' + (styleIdx || 0) + '" t="inlineStr"><is><t>' + xmlEsc(val) + '</t></is></c>';
+}
+
+function cellNum(colIdx, rowIdx, val, styleIdx) {
+  return '<c r="' + colLetter(colIdx) + rowIdx + '" s="' + (styleIdx || 0) + '"><v>' + Number(val) + '</v></c>';
+}
+
+function cellFormula(colIdx, rowIdx, formula, cachedVal, styleIdx, isStrResult) {
+  var tAttr = isStrResult ? ' t="str"' : '';
+  return '<c r="' + colLetter(colIdx) + rowIdx + '" s="' + (styleIdx || 0) + '"' + tAttr + '><f>' + xmlEsc(formula) + '</f><v>' + xmlEsc(cachedVal) + '</v></c>';
+}
+
+function buildStylesXml() {
+  // Paleta Cinza (#1F2937) & Rosa (#DB2777) no Excel
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    + '<numFmts count="3">'
+    +   '<numFmt numFmtId="164" formatCode="0.0"/>'
+    +   '<numFmt numFmtId="165" formatCode="0.00"/>'
+    +   '<numFmt numFmtId="166" formatCode="0.0%"/>'
+    + '</numFmts>'
+    + '<fonts count="6">'
+    +   '<font><sz val="10"/><color rgb="FF111827"/><name val="Calibri"/></font>'
+    +   '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+    +   '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+    +   '<font><b/><sz val="10"/><color rgb="FF9D174D"/><name val="Calibri"/></font>'
+    +   '<font><b/><sz val="10"/><color rgb="FF991B1B"/><name val="Calibri"/></font>'
+    +   '<font><b/><sz val="10"/><color rgb="FF92400E"/><name val="Calibri"/></font>'
+    + '</fonts>'
+    + '<fills count="8">'
+    +   '<fill><patternFill patternType="none"/></fill>'
+    +   '<fill><patternFill patternType="gray125"/></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FF1F2937"/></patternFill></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FFDB2777"/></patternFill></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FFFDF2F8"/></patternFill></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill>'
+    +   '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>'
+    + '</fills>'
+    + '<borders count="2">'
+    +   '<border><left/><right/><top/><bottom/><diagonal/></border>'
+    +   '<border><left style="thin"><color rgb="FFD1D5DB"/></left><right style="thin"><color rgb="FFD1D5DB"/></right><top style="thin"><color rgb="FFD1D5DB"/></top><bottom style="thin"><color rgb="FFD1D5DB"/></bottom></border>'
+    + '</borders>'
+    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    + '<cellXfs count="16">'
+    +   '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"/>'
+    +   '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>'
+    +   '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="166" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="164" fontId="3" fillId="5" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="164" fontId="4" fillId="6" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="0" fontId="4" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="0" fontId="3" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="0" fontId="5" fillId="7" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +   '<xf numFmtId="0" fontId="3" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="166" fontId="3" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +   '<xf numFmtId="165" fontId="3" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    + '</cellXfs>'
+    + '</styleSheet>';
+}
+
+function buildWorksheetXml(rowsXml, colWidths, merges, drawingRid) {
+  var colsXml = '<cols>';
+  for (var i = 0; i < colWidths.length; i++) {
+    colsXml += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + colWidths[i] + '" customWidth="1"/>';
+  }
+  colsXml += '</cols>';
+  var mergeXml = (merges && merges.length > 0)
+    ? '<mergeCells count="' + merges.length + '">' + merges.map(function(m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>'
+    : '';
+  var drawXml = drawingRid ? ('<drawing r:id="' + drawingRid + '"/>') : '';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    + colsXml + '<sheetData>' + rowsXml + '</sheetData>' + mergeXml + drawXml + '</worksheet>';
+}
+
+function buildBarChartXml(title, sheetName, catRange, seriesList, stackedPercent) {
+  var grouping = stackedPercent ? 'percentStacked' : 'clustered';
+  var overlap = stackedPercent ? '<c:overlap val="100"/>' : '';
+  var serXml = '';
+  for (var i = 0; i < seriesList.length; i++) {
+    var s = seriesList[i];
+    serXml += '<c:ser><c:idx val="' + i + '"/><c:order val="' + i + '"/>'
+      + '<c:tx><c:strRef><c:f>\'' + xmlEsc(sheetName) + '\'!' + s.nameRef + '</c:f></c:strRef></c:tx>'
+      + '<c:spPr><a:solidFill><a:srgbClr val="' + s.color + '"/></a:solidFill></c:spPr>'
+      + '<c:cat><c:strRef><c:f>\'' + xmlEsc(sheetName) + '\'!' + catRange + '</c:f></c:strRef></c:cat>'
+      + '<c:val><c:numRef><c:f>\'' + xmlEsc(sheetName) + '\'!' + s.valRange + '</c:f></c:numRef></c:val></c:ser>';
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    + '<c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="pt-BR" sz="1100" b="1"/><a:t>' + xmlEsc(title) + '</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>'
+    + '<c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="' + grouping + '"/>' + overlap + serXml + '<c:axId val="101"/><c:axId val="102"/></c:barChart>'
+    + '<c:catAx><c:axId val="101"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:crossAx val="102"/></c:catAx>'
+    + '<c:valAx><c:axId val="102"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:crossAx val="101"/></c:valAx></c:plotArea>'
+    + '<c:legend><c:legendPos val="r"/><c:overlay val="0"/></c:legend></c:chart></c:chartSpace>';
+}
+
+function buildChartDrawingXml(fromCol, fromRow, toCol, toRow, chartRid) {
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    + '<xdr:twoCellAnchor><xdr:from><xdr:col>' + fromCol + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + fromRow + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>'
+    + '<xdr:to><xdr:col>' + toCol + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + toRow + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>'
+    + '<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Grafico"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr>'
+    + '<xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm>'
+    + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="' + chartRid + '"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>';
+}
+
+function buildPhotoDrawingXml(anchors) {
+  var body = '', imgW = 2286000, imgH = 1828800;
+  for (var i = 0; i < anchors.length; i++) {
+    var a = anchors[i];
+    body += '<xdr:oneCellAnchor><xdr:from><xdr:col>' + a.colIdx0 + '</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>' + a.rowIdx0 + '</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>'
+      + '<xdr:ext cx="' + imgW + '" cy="' + imgH + '"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="' + (i + 10) + '" name="Cartao_' + (i + 1) + '"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
+      + '<xdr:blipFill><a:blip r:embed="' + a.rid + '" cstate="print"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
+      + '<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + imgW + '" cy="' + imgH + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>';
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' + body + '</xdr:wsDr>';
+}
+
+function exportExcelWorkbook(mode) {
+  if (mode === 'tri') { exportTriExcel(); return; }
+
+  var totalQ = getTotalConfiguredQ();
+  if (totalQ === 0) {
+    showMsg('exportMsg', '⚠️ Configure pelo menos 1 questão na aba Config antes de exportar.', 'err');
+    return;
+  }
+  var activeBlocks = getComputedBlocks().filter(function(b) { return b.count > 0; });
+  var students = state.students;
+  var N = students.length;
+
+  // ABA 2: Gabarito e Respostas
+  var s2Rows = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'GABARITO OFICIAL E MATRIZ DE RESPOSTAS (' + totalQ + ' QUESTÕES) — ' + state.classTitle, 1) + '</row>';
+  var h2 = cellStr(1, 2, 'Estudante', 2);
+  for (var q = 0; q < totalQ; q++) {
+    var dInf = getDisciplineForQuestion(q);
+    h2 += cellStr(q + 2, 2, 'Q' + pad2(q + 1) + ' (' + (dInf ? dInf.code : '') + ')', 2);
+  }
+  s2Rows += '<row r="2" ht="24" customHeight="1">' + h2 + '</row>';
+
+  var gabRow = cellStr(1, 3, 'GABARITO OFICIAL', 13);
+  for (var q2 = 0; q2 < totalQ; q2++) gabRow += cellStr(q2 + 2, 3, state.key[q2] || '-', 13);
+  s2Rows += '<row r="3" ht="20" customHeight="1">' + gabRow + '</row>';
+
+  for (var i = 0; i < N; i++) {
+    var rIdx = i + 4;
+    var st = students[i];
+    var rowXml = cellStr(1, rIdx, st.name, 3);
+    for (var q3 = 0; q3 < totalQ; q3++) {
+      var val = st.ans[q3] || 'BRANCO';
+      var stStyle = 4;
+      if (state.key[q3] === 'ANULADA' || (state.key[q3] && st.ans[q3] === state.key[q3])) stStyle = 11;
+      else if (st.ans[q3]) stStyle = 10;
+      rowXml += cellStr(q3 + 2, rIdx, val, stStyle);
+    }
+    s2Rows += '<row r="' + rIdx + '" ht="19" customHeight="1">' + rowXml + '</row>';
+  }
+  var sheet2Xml = buildWorksheetXml(s2Rows, [30].concat(Array(totalQ).fill(9)), ['A1:' + colLetter(totalQ + 1) + '1'], null);
+
+  // ABA 1: Resumo e Notas (dinâmico conforme os blocos configurados)
+  var cols1 = ['Estudante'];
+  for (var b = 0; b < activeBlocks.length; b++) cols1.push(activeBlocks[b].code + ' (Ac/' + activeBlocks[b].count + ')');
+  cols1.push('Total Acertos (de ' + totalQ + ')', 'Nota Geral (0-10)', 'Auditoria Visual');
+
+  var s1Rows = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'RESUMO E NOTAS DO SIMULADO (' + totalQ + ' QUESTÕES) • ' + state.classTitle.toUpperCase(), 1) + '</row>';
+  var h1 = '';
+  for (var c = 0; c < cols1.length; c++) h1 += cellStr(c + 1, 2, cols1[c], 2);
+  s1Rows += '<row r="2" ht="26" customHeight="1">' + h1 + '</row>';
+
+  for (var i1 = 0; i1 < N; i1++) {
+    var r1 = i1 + 3;
+    var s2r = i1 + 4;
+    var st1 = students[i1];
+    var res1 = calcSimulado(st1);
+    var rx = cellStr(1, r1, st1.name, 3);
+
+    for (var bHit = 0; bHit < activeBlocks.length; bHit++) {
+      var blk = activeBlocks[bHit];
+      var fParts = [];
+      for (var qk = blk.start; qk <= blk.end; qk++) {
+        var cL = colLetter(qk + 2);
+        fParts.push('IF(OR(\'Gabarito e Respostas\'!$' + cL + '$3="ANULADA",\'Gabarito e Respostas\'!' + cL + s2r + '=\'Gabarito e Respostas\'!$' + cL + '$3),1,0)');
+      }
+      rx += cellFormula(2 + bHit, r1, fParts.join('+'), res1.blockResults[blk.idx].hits, 4, false);
+    }
+
+    var totCol = 2 + activeBlocks.length;
+    var gradeCol = totCol + 1;
+    var audCol = totCol + 2;
+    var lastHitLetter = colLetter(1 + activeBlocks.length);
+    var totLetter = colLetter(totCol);
+
+    rx += cellFormula(totCol, r1, 'SUM(B' + r1 + ':' + lastHitLetter + r1 + ')', res1.totalHits, 4, false)
+       + cellFormula(gradeCol, r1, 'ROUND((' + totLetter + r1 + '/' + totalQ + ')*10,1)', res1.generalGrade, res1.generalGrade >= 6 ? 8 : 9, false);
+
+    var audText = (st1.alerts && st1.alerts.length) ? st1.alerts.join('; ') : 'OK';
+    rx += cellStr(audCol, r1, audText, audText === 'OK' ? 4 : 12);
+    s1Rows += '<row r="' + r1 + '" ht="20" customHeight="1">' + rx + '</row>';
+  }
+  var footR1 = N + 4;
+  var lastCol1 = colLetter(cols1.length);
+  s1Rows += '<row r="' + footR1 + '" ht="20" customHeight="1">' + cellStr(1, footR1, 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados', 13) + '</row>';
+  var widths1 = [28].concat(Array(activeBlocks.length).fill(12)).concat([15, 14, 18]);
+  var sheet1Xml = buildWorksheetXml(s1Rows, widths1, ['A1:' + lastCol1 + '1', 'A' + footR1 + ':' + lastCol1 + footR1], null);
+
+  // ABA 3: Análise de Questões + Gráfico
+  var qStats = [];
+  for (var q4 = 0; q4 < totalQ; q4++) {
+    var dInfo4 = getDisciplineForQuestion(q4);
+    var validPart = 0, hitsQ = 0, errsQ = 0;
+    var distCounts = { A: 0, B: 0, C: 0, D: 0, E: 0, BRANCO: 0, DUPLA: 0 };
+    for (var sIdx = 0; sIdx < N; sIdx++) {
+      var stQ = students[sIdx];
+      if (!calcSimulado(stQ).hasAny) continue;
+      validPart++;
+      var marked = stQ.ans[q4] || 'BRANCO';
+      if (isQuestionHit(marked, state.key[q4])) hitsQ++;
+      else {
+        errsQ++;
+        if (Object.prototype.hasOwnProperty.call(distCounts, marked)) distCounts[marked]++;
+      }
+    }
+    var pctHit = validPart > 0 ? (hitsQ / validPart) : 0;
+    var pctErr = validPart > 0 ? (errsQ / validPart) : 0;
+    var topDist = 'Nenhum', topDistN = 0;
+    Object.keys(distCounts).forEach(function(k) {
+      if (distCounts[k] > topDistN) { topDistN = distCounts[k]; topDist = k; }
+    });
+    var distLabel = state.key[q4] === 'ANULADA' ? 'Anulada' : (topDistN > 0 ? ('Alt. ' + topDist + ' (' + topDistN + ')') : 'Sem erros');
+    qStats.push({
+      qLabel: 'Q' + pad2(q4 + 1),
+      mat: dInfo4 ? dInfo4.name : 'Geral',
+      gab: state.key[q4] || '-',
+      hits: hitsQ,
+      errs: errsQ,
+      pctHit: pctHit,
+      pctErr: pctErr,
+      distLabel: distLabel
+    });
+  }
+
+  var nStat = qStats.length;
+  var byErr = qStats.slice().sort(function(a, b) { return b.pctErr - a.pctErr; });
+  var s3Rows = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'ANÁLISE ESTATÍSTICA POR QUESTÃO — SIMULADO (' + totalQ + ' ITENS)', 1) + '</row>';
+  s3Rows += '<row r="2" ht="20" customHeight="1">' + cellStr(1, 2, '1. ORDEM NUMÉRICA', 13) + cellStr(9, 2, '2. RANKING: MAIS ERRADAS', 13) + '</row>';
+
+  var h3Left = ['Questão','Matéria','Gabarito','Acertos','Erros','% Acerto','% Erro'];
+  var h3Right = ['Rank','Questão','Matéria','Qtd. Erros','% Erro','Distrator Mais Marcado'];
+  var r3Hdr = '';
+  for (var hl = 0; hl < h3Left.length; hl++) r3Hdr += cellStr(hl + 1, 3, h3Left[hl], 2);
+  for (var hr = 0; hr < h3Right.length; hr++) r3Hdr += cellStr(hr + 9, 3, h3Right[hr], 2);
+  s3Rows += '<row r="3" ht="22" customHeight="1">' + r3Hdr + '</row>';
+
+  for (var row3 = 0; row3 < nStat; row3++) {
+    var excelR = row3 + 4;
+    var qs = qStats[row3];
+    var qe = byErr[row3];
+    var rankStyle = row3 < 3 ? 10 : 4;
+    var rowXml3 = cellStr(1, excelR, qs.qLabel, 4)
+      + cellStr(2, excelR, qs.mat, 3)
+      + cellStr(3, excelR, qs.gab, 4)
+      + cellNum(4, excelR, qs.hits, 4)
+      + cellNum(5, excelR, qs.errs, 4)
+      + cellFormula(6, excelR, 'IF((D' + excelR + '+E' + excelR + ')>0,D' + excelR + '/(D' + excelR + '+E' + excelR + '),0)', qs.pctHit, 7, false)
+      + cellFormula(7, excelR, 'IF((D' + excelR + '+E' + excelR + ')>0,E' + excelR + '/(D' + excelR + '+E' + excelR + '),0)', qs.pctErr, 7, false)
+      + cellStr(9, excelR, (row3 + 1) + 'º', rankStyle)
+      + cellStr(10, excelR, qe.qLabel, rankStyle)
+      + cellStr(11, excelR, qe.mat, 3)
+      + cellNum(12, excelR, qe.errs, 4)
+      + cellNum(13, excelR, qe.pctErr, row3 < 3 ? 9 : 7)
+      + cellStr(14, excelR, qe.distLabel, 3);
+    s3Rows += '<row r="' + excelR + '" ht="19" customHeight="1">' + rowXml3 + '</row>';
+  }
+
+  var chart1Xml = buildBarChartXml(
+    'Percentual de Acerto vs. Erro por Questão',
+    'Análise de Questões',
+    '$A$4:$A$' + (3 + nStat),
+    [
+      { nameRef: '$F$3', valRange: '$F$4:$F$' + (3 + nStat), color: 'DB2777' },
+      { nameRef: '$G$3', valRange: '$G$4:$G$' + (3 + nStat), color: '374151' }
+    ],
+    true
+  );
+  var drawing1Xml = buildChartDrawingXml(0, nStat + 4, 13, nStat + 20, 'rId1');
+  var sheet3Xml = buildWorksheetXml(s3Rows, [10,18,10,10,10,11,11,3,8,10,18,12,12,22], ['A1:N1', 'A2:G2', 'I2:N2'], 'rId1');
+
+  // ABA 4: Desempenho por Matéria + Gráfico
+  var subjStats = activeBlocks.map(function(sb) {
+    var totH = 0, totE = 0, partS = 0;
+    for (var sIdx = 0; sIdx < N; sIdx++) {
+      var rS = calcSimulado(students[sIdx]);
+      if (!rS.hasAny) continue;
+      partS++;
+      var hReg = rS.blockResults[sb.idx].hits;
+      totH += hReg;
+      totE += (sb.count - hReg);
+    }
+    var avgHits = partS > 0 ? (totH / partS) : 0;
+    var pct = (totH + totE) > 0 ? (totH / (totH + totE)) : 0;
+    var avgGrade = pct * 10;
+    return Object.assign({}, sb, { totH: totH, totE: totE, avgHits: avgHits, avgGrade: avgGrade, pct: pct });
+  });
+
+  var rankedSubjs = subjStats.slice().sort(function(a, b) { return b.pct - a.pct; });
+  var s4Rows = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'DESEMPENHO COMPARATIVO POR DISCIPLINA — ' + state.classTitle.toUpperCase(), 1) + '</row>';
+  var h4 = ['Disciplina','Intervalo','Qtd. Itens','Total Acertos','Total Erros','Média Acertos','Nota Média (0-10)','% Aproveitamento','Classificação'];
+  var r4Hdr = '';
+  for (var c4 = 0; c4 < h4.length; c4++) r4Hdr += cellStr(c4 + 1, 3, h4[c4], 2);
+  s4Rows += '<row r="3" ht="24" customHeight="1">' + r4Hdr + '</row>';
+
+  for (var sbIdx = 0; sbIdx < subjStats.length; sbIdx++) {
+    var r4 = 4 + sbIdx;
+    var ss = subjStats[sbIdx];
+    var pos = rankedSubjs.findIndex(function(x) { return x.idx === ss.idx; }) + 1;
+    var rx4 = cellStr(1, r4, ss.name + ' (' + ss.code + ')', 3)
+      + cellStr(2, r4, ss.range, 4)
+      + cellNum(3, r4, ss.count, 4)
+      + cellNum(4, r4, ss.totH, 4)
+      + cellNum(5, r4, ss.totE, 4)
+      + cellNum(6, r4, Math.round(ss.avgHits * 100) / 100, 6)
+      + cellFormula(7, r4, 'IF((D' + r4 + '+E' + r4 + ')>0,(D' + r4 + '/(D' + r4 + '+E' + r4 + '))*10,0)', Math.round(ss.avgGrade * 100) / 100, 6, false)
+      + cellFormula(8, r4, 'IF((D' + r4 + '+E' + r4 + ')>0,D' + r4 + '/(D' + r4 + '+E' + r4 + '),0)', ss.pct, 7, false)
+      + cellStr(9, r4, pos + 'º Lugar', pos === 1 ? 11 : 4);
+    s4Rows += '<row r="' + r4 + '" ht="20" customHeight="1">' + rx4 + '</row>';
+  }
+  var endSubjR = 3 + subjStats.length;
+  var chart2Xml = buildBarChartXml(
+    'Aproveitamento Médio por Disciplina (%)',
+    'Desempenho por Matéria',
+    '$A$4:$A$' + endSubjR,
+    [{ nameRef: '$H$3', valRange: '$H$4:$H$' + endSubjR, color: 'DB2777' }],
+    false
+  );
+  var drawing2Xml = buildChartDrawingXml(0, endSubjR + 2, 8, endSubjR + 18, 'rId1');
+  var sheet4Xml = buildWorksheetXml(s4Rows, [24,13,11,13,13,14,16,16,15], ['A1:I1'], 'rId1');
+
+  // ABA 5: Registros Fotográficos
+  var s5Rows = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'REGISTROS FOTOGRÁFICOS DOS CARTÕES (36Q) • ' + state.classTitle.toUpperCase(), 1) + '</row>';
+  var h5 = ['Ordem', 'Estudante', 'Respostas Lidas', 'Nota Geral', 'Auditoria Visual', 'Foto Original do Cartão'];
+  var r5Hdr = '';
+  for (var c5 = 0; c5 < h5.length; c5++) r5Hdr += cellStr(c5 + 1, 2, h5[c5], 2);
+  s5Rows += '<row r="2" ht="24" customHeight="1">' + r5Hdr + '</row>';
+
+  var mediaFiles = [], photoRels = '', photoAnchors = [];
+  for (var ip = 0; ip < N; ip++) {
+    var rp = ip + 3;
+    var stP = students[ip];
+    var resP = calcSimulado(stP);
+    var seqStr = stP.ans.slice(0, totalQ).map(function(v, idx) { return 'Q' + pad2(idx + 1) + ':' + (v || '-'); }).join(' | ');
+    var audP = (stP.alerts && stP.alerts.length) ? stP.alerts.join('; ') : 'Conferido';
+    var hasImg = Boolean(stP.photo && stP.photo.indexOf('data:image/') === 0);
+    var rx5 = cellNum(1, rp, ip + 1, 4)
+      + cellStr(2, rp, stP.name, 3)
+      + cellStr(3, rp, seqStr, 3)
+      + cellStr(4, rp, resP.totalHits + '/' + totalQ + ' (' + fmt1(resP.generalGrade) + ')', 4)
+      + cellStr(5, rp, audP, audP === 'Conferido' ? 11 : 12)
+      + cellStr(6, rp, hasImg ? '' : 'Sem foto (lançado via teclado)', 4);
+    s5Rows += '<row r="' + rp + '" ht="' + (hasImg ? 155 : 28) + '" customHeight="1">' + rx5 + '</row>';
+
+    if (hasImg) {
+      var imgIdx = mediaFiles.length + 1;
+      var rid = 'rId' + imgIdx;
+      mediaFiles.push({ name: 'xl/media/image' + imgIdx + '.jpeg', data: base64ToBytes(stP.photo) });
+      photoRels += '<Relationship Id="' + rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image' + imgIdx + '.jpeg"/>';
+      photoAnchors.push({ rowIdx0: rp - 1, colIdx0: 5, rid: rid });
+    }
+  }
+  var hasPhotos = photoAnchors.length > 0;
+  var sheet5Xml = buildWorksheetXml(s5Rows, [8, 26, 44, 18, 18, 36], ['A1:F1'], hasPhotos ? 'rId1' : null);
+
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    + '<Default Extension="xml" ContentType="application/xml"/>'
+    + '<Default Extension="jpeg" ContentType="image/jpeg"/>'
+    + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet5.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>'
+    + '<Override PartName="/xl/charts/chart2.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>'
+    + '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>'
+    + '<Override PartName="/xl/drawings/drawing2.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>'
+    + (hasPhotos ? '<Override PartName="/xl/drawings/drawing3.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : '')
+    + '</Types>';
+
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+    + '<sheet name="Resumo e Notas" sheetId="1" r:id="rId1"/><sheet name="Gabarito e Respostas" sheetId="2" r:id="rId2"/><sheet name="Análise de Questões" sheetId="3" r:id="rId3"/><sheet name="Desempenho por Matéria" sheetId="4" r:id="rId4"/><sheet name="Registros Fotográficos" sheetId="5" r:id="rId5"/></sheets></workbook>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+    + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+    + '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>'
+    + '<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/>'
+    + '<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet5.xml"/>'
+    + '<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+
+  var zipEntries = [
+    { name: '[Content_Types].xml', data: strToUtf8(contentTypes) },
+    { name: '_rels/.rels', data: strToUtf8(rootRels) },
+    { name: 'xl/workbook.xml', data: strToUtf8(workbookXml) },
+    { name: 'xl/_rels/workbook.xml.rels', data: strToUtf8(wbRels) },
+    { name: 'xl/styles.xml', data: strToUtf8(buildStylesXml()) },
+    { name: 'xl/worksheets/sheet1.xml', data: strToUtf8(sheet1Xml) },
+    { name: 'xl/worksheets/sheet2.xml', data: strToUtf8(sheet2Xml) },
+    { name: 'xl/worksheets/sheet3.xml', data: strToUtf8(sheet3Xml) },
+    { name: 'xl/worksheets/_rels/sheet3.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>') },
+    { name: 'xl/worksheets/sheet4.xml', data: strToUtf8(sheet4Xml) },
+    { name: 'xl/worksheets/_rels/sheet4.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing2.xml"/></Relationships>') },
+    { name: 'xl/worksheets/sheet5.xml', data: strToUtf8(sheet5Xml) },
+    { name: 'xl/charts/chart1.xml', data: strToUtf8(chart1Xml) },
+    { name: 'xl/charts/chart2.xml', data: strToUtf8(chart2Xml) },
+    { name: 'xl/drawings/drawing1.xml', data: strToUtf8(drawing1Xml) },
+    { name: 'xl/drawings/_rels/drawing1.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/></Relationships>') },
+    { name: 'xl/drawings/drawing2.xml', data: strToUtf8(drawing2Xml) },
+    { name: 'xl/drawings/_rels/drawing2.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart2.xml"/></Relationships>') }
+  ];
+
+  if (hasPhotos) {
+    zipEntries.push(
+      { name: 'xl/worksheets/_rels/sheet5.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing3.xml"/></Relationships>') },
+      { name: 'xl/drawings/drawing3.xml', data: strToUtf8(buildPhotoDrawingXml(photoAnchors)) },
+      { name: 'xl/drawings/_rels/drawing3.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + photoRels + '</Relationships>') }
+    );
+    for (var mf = 0; mf < mediaFiles.length; mf++) zipEntries.push(mediaFiles[mf]);
+  }
+
+  var blob = buildZipBlob(zipEntries);
+  var fnameOut = 'Correcao_Flash_Simulados_' + totalQ + 'Q_5Abas.xlsx';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fnameOut;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showMsg('exportMsg', 'Arquivo <strong>' + fnameOut + '</strong> gerado com 5 abas, fórmulas, gráficos e <strong>' + mediaFiles.length + ' foto(s)</strong>!', 'ok');
+}
+
+function exportTriExcel() {
+  var tri = computeTRIData();
+  if (!tri) {
+    showMsg('exportMsg', '⚠️ Lance pelo menos 2 cartões antes de exportar a Simulação TRI & Auditoria.', 'err');
+    return;
+  }
+  var items = tri.items, scores = tri.scores, numQ = items.length;
+  var cheatPairs = computeCheatPairs();
+
+  var s1 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'SIMULAÇÃO TRI ENEM (3PL) & DETECTOR DE CHUTE • ' + state.classTitle.toUpperCase(), 1) + '</row>';
+  var cols1 = ['Rank TRI','Rank TCT','Estudante','Acertos','Nota Clássica (TCT)','Proficiência (θ)','Erro Padrão EP(θ)','Nota TRI (0-10)','Diferença (TRI - TCT)','Escala ENEM (500±100)','Coerência / Alerta de Chute'];
+  var h1 = '';
+  for (var c = 0; c < cols1.length; c++) h1 += cellStr(c + 1, 2, cols1[c], 2);
+  s1 += '<row r="2" ht="26" customHeight="1">' + h1 + '</row>';
+
+  for (var i = 0; i < scores.length; i++) {
+    var r = i + 3, sc = scores[i];
+    var cohStyle = sc.coherence === 'Provável Chute' ? 10 : (sc.coherence === 'Padrão Inconsistente' ? 12 : 11);
+    var rx = cellNum(1, r, sc.rankTri, 4) + cellNum(2, r, sc.rankTct, 4) + cellStr(3, r, sc.name, 3) + cellNum(4, r, sc.hits, 4)
+      + cellNum(5, r, sc.tct, 6) + cellNum(6, r, Math.round(sc.theta * 1000) / 1000, 6) + cellNum(7, r, Math.round(sc.ep * 1000) / 1000, 6)
+      + cellNum(8, r, sc.tri10, sc.tri10 >= 6 ? 8 : 9) + cellFormula(9, r, 'ROUND(H' + r + '-E' + r + ',2)', sc.diff, 6, false)
+      + cellFormula(10, r, 'ROUND(500+(100*F' + r + '),0)', sc.enem, 13, false) + cellStr(11, r, sc.coherence, cohStyle);
+    s1 += '<row r="' + r + '" ht="20" customHeight="1">' + rx + '</row>';
+  }
+  var chartTriXml = buildBarChartXml('Nota Clássica (TCT) vs. Nota TRI (0 a 10)', 'Simulação TRI', '$C$3:$C$' + (2 + scores.length),
+    [{ nameRef: '$E$2', valRange: '$E$3:$E$' + (2 + scores.length), color: '4B5563' }, { nameRef: '$H$2', valRange: '$H$3:$H$' + (2 + scores.length), color: 'DB2777' }], false);
+  var drawTriXml = buildChartDrawingXml(0, scores.length + 4, 8, scores.length + 20, 'rId1');
+  var sheet1Xml = buildWorksheetXml(s1, [10,10,28,10,15,15,16,14,16,18,22], ['A1:K1'], 'rId1');
+
+  var s2 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'CALIBRAÇÃO DOS ITENS (MODELO LOGÍSTICO 3PL)', 1) + '</row>';
+  var cols2 = ['Questão','Disciplina','Gabarito','Acertos','% Acerto','Parâmetro a','Parâmetro b','Parâmetro c'];
+  var h2 = '';
+  for (var c2 = 0; c2 < cols2.length; c2++) h2 += cellStr(c2 + 1, 2, cols2[c2], 2);
+  s2 += '<row r="2" ht="24" customHeight="1">' + h2 + '</row>';
+  for (var j = 0; j < items.length; j++) {
+    var r2 = j + 3, it = items[j];
+    s2 += '<row r="' + r2 + '" ht="20" customHeight="1">' + cellStr(1, r2, 'Q' + pad2(it.q), 4) + cellStr(2, r2, it.disc, 3) + cellStr(3, r2, it.key, 4)
+      + cellNum(4, r2, it.hits, 4) + cellNum(5, r2, it.pPct / 100, 7) + cellNum(6, r2, Math.round(it.a * 100) / 100, 6) + cellNum(7, r2, Math.round(it.b * 100) / 100, 6) + cellNum(8, r2, it.c, 6) + '</row>';
+  }
+  var sheet2Xml = buildWorksheetXml(s2, [10,22,10,10,11,14,14,14], ['A1:H1'], null);
+
+  // ABA 3: Relatório do Detector de Cola
+  var s3 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'AUDITORIA DE SIMILARIDADE (DETECTOR DE POSSÍVEL COLA)', 1) + '</row>';
+  var cols3 = ['Estudante A','Estudante B','Acertos A','Acertos B','Erros Idênticos','% Coincidência nos Erros','% Igualdade Geral','Maior Sequência Igual','Nível de Alerta','Direção Provável'];
+  var h3 = '';
+  for (var c3 = 0; c3 < cols3.length; c3++) h3 += cellStr(c3 + 1, 2, cols3[c3], 2);
+  s3 += '<row r="2" ht="24" customHeight="1">' + h3 + '</row>';
+  if (cheatPairs.length === 0) {
+    s3 += '<row r="3" ht="22" customHeight="1">' + cellStr(1, 3, 'Nenhuma coincidência anômala detectada na turma.', 11) + '</row>';
+  } else {
+    for (var cp = 0; cp < cheatPairs.length; cp++) {
+      var r3 = cp + 3, p = cheatPairs[cp];
+      s3 += '<row r="' + r3 + '" ht="20" customHeight="1">'
+        + cellStr(1, r3, p.nameA, 3) + cellStr(2, r3, p.nameB, 3)
+        + cellNum(3, r3, p.hitsA, 4) + cellNum(4, r3, p.hitsB, 4)
+        + cellStr(5, r3, p.sharedWrongExact + '/' + p.totalWrongUnion, 4)
+        + cellNum(6, r3, p.wrongMatchPct / 100, 7) + cellNum(7, r3, p.overallPct / 100, 7)
+        + cellNum(8, r3, p.maxStreak, 4)
+        + cellStr(9, r3, p.level, p.level === 'ALTA' ? 10 : 12)
+        + cellStr(10, r3, p.direction, 3) + '</row>';
+    }
+  }
+  var sheet3Xml = buildWorksheetXml(s3, [26,26,11,11,15,20,16,18,14,34], ['A1:J1'], null);
+
+  var s4 = '<row r="1" ht="24" customHeight="1">' + cellStr(1, 1, 'METODOLOGIA PSICOMÉTRICA TRI & SIMILARIDADE', 1) + '</row>'
+    + '<row r="3" ht="22" customHeight="1">' + cellStr(1, 3, 'TRI ENEM 3PL', 13) + cellStr(2, 3, 'Modelo Logístico de 3 Parâmetros com c = 0,20, D = 1,7, estimação Bayesiana EAP e escala 500 ± 100.', 3) + '</row>'
+    + '<row r="4" ht="22" customHeight="1">' + cellStr(1, 4, 'Detector de Cola', 13) + cellStr(2, 4, 'Análise pareada (N×N) focada na coincidência de alternativas erradas idênticas e sequências contínuas iguais.', 3) + '</row>'
+    + '<row r="6" ht="22" customHeight="1">' + cellStr(1, 6, 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados', 13) + '</row>';
+  var sheet4Xml = buildWorksheetXml(s4, [24, 86], ['A1:B1', 'A6:B6'], null);
+
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+    + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+    + '<Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>'
+    + '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>';
+
+  var blob = buildZipBlob([
+    { name: '[Content_Types].xml', data: strToUtf8(contentTypes) },
+    { name: '_rels/.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') },
+    { name: 'xl/workbook.xml', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Simulação TRI" sheetId="1" r:id="rId1"/><sheet name="Calibração dos Itens" sheetId="2" r:id="rId2"/><sheet name="Detector de Cola" sheetId="3" r:id="rId3"/><sheet name="Metodologia" sheetId="4" r:id="rId4"/></sheets></workbook>') },
+    { name: 'xl/_rels/workbook.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/><Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>') },
+    { name: 'xl/styles.xml', data: strToUtf8(buildStylesXml()) },
+    { name: 'xl/worksheets/sheet1.xml', data: strToUtf8(sheet1Xml) },
+    { name: 'xl/worksheets/_rels/sheet1.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>') },
+    { name: 'xl/worksheets/sheet2.xml', data: strToUtf8(sheet2Xml) },
+    { name: 'xl/worksheets/sheet3.xml', data: strToUtf8(sheet3Xml) },
+    { name: 'xl/worksheets/sheet4.xml', data: strToUtf8(sheet4Xml) },
+    { name: 'xl/charts/chart1.xml', data: strToUtf8(chartTriXml) },
+    { name: 'xl/drawings/drawing1.xml', data: strToUtf8(drawTriXml) },
+    { name: 'xl/drawings/_rels/drawing1.xml.rels', data: strToUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/></Relationships>') }
+  ]);
+
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Correcao_Flash_Simulados_TRI_Auditoria.xlsx';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showMsg('exportMsg', 'Planilha <strong>Correcao_Flash_Simulados_TRI_Auditoria.xlsx</strong> baixada!', 'ok');
+}
+
+// ==================== CSV, TSV & BACKUP JSON ====================
+function buildExportTable() {
+  var totalQ = getTotalConfiguredQ();
+  var activeBlocks = getComputedBlocks().filter(function(b) { return b.count > 0; });
+  var triMap = {};
+  if (state.triCache && state.triCache.scores) {
+    for (var t = 0; t < state.triCache.scores.length; t++) triMap[state.triCache.scores[t].name] = state.triCache.scores[t];
+  }
+  var headers = ['Estudante', 'Acertos_de_' + totalQ, 'Nota_Geral'].concat(activeBlocks.map(function(b) { return b.code + '_Nota'; })).concat(['TRI_ENEM', 'TRI_0a10']);
+  var rows = state.students.map(function(st) {
+    var r = calcSimulado(st);
+    var tri = triMap[st.name] || { enem: '-', tri10: '-' };
+    return [st.name, r.totalHits, fmt1(r.generalGrade)]
+      .concat(activeBlocks.map(function(b) { return fmt1(r.blockResults[b.idx].grade); }))
+      .concat([tri.enem, typeof tri.tri10 === 'number' ? fmt1(tri.tri10) : '-']);
+  });
+  return { headers: headers, rows: rows, filename: 'correcao_flash_simulados_' + totalQ + 'q.csv' };
+}
+
+function downloadCSV() {
+  var exp = buildExportTable();
+  var lines = [exp.headers.join(';')].concat(exp.rows.map(function(r) { return r.join(';'); })).concat(['', 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados']);
+  var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = exp.filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showMsg('exportMsg', 'Planilha CSV <strong>' + exp.filename + '</strong> baixada!', 'ok');
+}
+
+function copyTSV() {
+  var exp = buildExportTable();
+  var tsv = [exp.headers.join('\t')].concat(exp.rows.map(function(r) { return r.join('\t'); })).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).then(function() {
+      showMsg('exportMsg', 'Dados copiados! Cole diretamente no Excel ou Google Planilhas.', 'ok');
+    }).catch(function() { showMsg('exportMsg', '⚠️ Use o botão Baixar Excel (.xlsx).', 'err'); });
+  }
+}
+
+function exportBackupJSON() {
+  var payload = Object.assign({ autoria: 'Idealizado por Prof. Renato C Rocha - Todos os direitos reservados' }, state);
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'backup_correcao_flash_simulados_36q.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showMsg('exportMsg', 'Backup JSON exportado!', 'ok');
+}
+
+function importBackupJSON(evt) {
+  var file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.students)) {
+        state.classTitle = parsed.classTitle || state.classTitle;
+        if (Array.isArray(parsed.disciplines) && parsed.disciplines.length > 0) state.disciplines = parsed.disciplines;
+        state.key = parsed.key || Array(MAX_Q).fill('');
+        state.students = parsed.students.map(function(s) { return Object.assign(createEmptyStudent(s.name || 'Estudante'), s); });
+        saveState(); initUI();
+        showMsg('exportMsg', 'Backup restaurado (' + state.students.length + ' estudantes)!', 'ok');
+      }
+    } catch (err) { showMsg('exportMsg', '⚠️ Erro ao ler backup: ' + err.message, 'err'); }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (!confirm('Deseja realmente apagar todos os gabaritos, respostas e fotos deste simulado?')) return;
+  safeStorage.removeItem(STORAGE_KEY);
+  state.key = Array(MAX_Q).fill('');
+  state.students = state.students.map(function(s) { return createEmptyStudent(s.name); });
+  saveState(); initUI();
+  showMsg('exportMsg', 'Dados do simulado zerados.', 'info');
+}
+
+// ==================== INICIALIZAÇÃO ====================
+function initUI() {
+  if (window.location && window.location.protocol === 'content:') {
+    document.getElementById('contentUriBanner').style.display = 'block';
+  }
+  document.getElementById('classTitleInput').value = state.classTitle;
+  document.getElementById('studentsTextarea').value = state.students.map(function(s) { return s.name; }).join('\n');
+  renderDisciplinesBuilder();
+  renderKeyGrid();
+  refreshAllViews();
+  renderKeypad();
+}
+
+loadState();
+initUI();
+</script>
+</body>
+</html>
