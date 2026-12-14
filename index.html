@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#374151">
-<title>Correção Flash Simulados • v1.0 (36Q • Blocos Editáveis, TRI & Auditoria)</title>
+<title>Correção Flash Simulados • v1.1 (36Q • Blocos Editáveis, TRI & Auditoria)</title>
 <style>
   :root {
     --gray-dark: #1f2937;
@@ -346,7 +346,7 @@
     </div>
   </div>
   <div class="top-actions">
-    <span class="ver-pill">36Q • v1.0</span>
+    <span class="ver-pill">36Q • v1.1</span>
     <button type="button" class="help-btn" onclick="openHelpModal()" title="Ajuda e Regras">?</button>
   </div>
 </header>
@@ -660,7 +660,7 @@
 <div class="modal-backdrop" id="helpModal">
   <div class="modal-sheet">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 class="card-title">Correção Flash Simulados • v1.0</h3>
+      <h3 class="card-title">Correção Flash Simulados • v1.1</h3>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeHelpModal()">✕ Fechar</button>
     </div>
     <div style="font-size:13px;color:var(--text);line-height:1.5;">
@@ -723,11 +723,11 @@ var PRESET_4_AREAS = [
 
 // Coordenadas normalizadas calibradas para o cartão 3 colunas x 12 linhas delimitado pelas 4 âncoras
 var COL_X_3BLOCKS = [
-  [0.104, 0.146, 0.188, 0.230, 0.272],
-  [0.440, 0.482, 0.524, 0.566, 0.608],
-  [0.776, 0.818, 0.860, 0.902, 0.944]
+  [0.1097, 0.1578, 0.2059, 0.2540, 0.3021],
+  [0.4450, 0.4932, 0.5413, 0.5894, 0.6375],
+  [0.7804, 0.8285, 0.8767, 0.9248, 0.9729]
 ];
-var ROW_Y_12 = [0.115, 0.192, 0.267, 0.344, 0.422, 0.498, 0.574, 0.652, 0.730, 0.804, 0.882, 0.959];
+var ROW_Y_12 = [0.0940, 0.1725, 0.2510, 0.3294, 0.4079, 0.4864, 0.5649, 0.6434, 0.7218, 0.8003, 0.8788, 0.9573];
 
 var state = {
   classTitle: '1º Simulado ENEM — 3ª Série EM',
@@ -1093,13 +1093,15 @@ function printSynchronizedCard() {
     + '.ex-title { font-weight: 800; font-size: 7.8px; margin-bottom: 3px; text-align: center; color: #222; }'
     + '.ex-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 0; font-size: 7.8px; }'
     + '.sign-box { font-size: 8.2px; }'
-    + '.omr-zone { position: relative; padding: 12px 13px; border: 1px solid #e5e7eb; display: flex; align-items: center; }'
+    + '.omr-zone { position: relative; padding: 10px 10px; border: 1px solid #e5e7eb; display: flex; align-items: stretch; }'
     + '.fiducial { position: absolute; width: 13px; height: 13px; display: block; }'
     + '.f-tl { top: 2px; left: 2px; } .f-tr { top: 2px; right: 2px; } .f-bl { bottom: 2px; left: 2px; } .f-br { bottom: 2px; right: 2px; }'
-    + '.cols-wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; width: 100%; }'
-    + '.qtable { width: 100%; border-collapse: collapse; font-size: 8px; text-align: center; }'
-    + '.qtable th { background: #f3f4f6; font-weight: 800; padding: 2px 0.5px; border-bottom: 1px solid #999; font-size: 7.5px; color: #374151; }'
-    + '.qtable td { padding: 1.1px 0.3px; border-bottom: 0.5px solid #f3f4f6; }'
+    + '.cols-wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 100%; height: 100%; }'
+    + '.qtable { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; font-size: 8px; text-align: center; }'
+    + '.qtable th { height: 22px; background: #f3f4f6; font-weight: 800; padding: 0; border-bottom: 1px solid #999; font-size: 7.5px; color: #374151; }'
+    + '.qtable th:nth-child(1), .qtable td:nth-child(1) { width: 16px; }'
+    + '.qtable th:nth-child(2), .qtable td:nth-child(2) { width: 24px; }'
+    + '.qtable td { padding: 0; border-bottom: 0.5px solid #f3f4f6; vertical-align: middle; }'
     + '.qnum { font-weight: 800; font-size: 7.8px; color: #111; } .qtag { font-size: 6.8px; font-weight: 700; color: #4b5563; }'
     + '.bub { display: inline-flex; align-items: center; justify-content: center; width: 13.5px; height: 13.5px; border-radius: 50%; border: 1.15px solid #374151; font-size: 7.2px; font-weight: 600; color: #9ca3af; background: #ffffff; }'
     + '</style></head><body>'
@@ -1311,7 +1313,9 @@ function extractBinaryAndBlobs(srcCanvas) {
   var rawGray = new Uint8Array(w * h);
   for (var i = 0; i < w * h; i++) {
     var p = i * 4;
-    rawGray[i] = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) | 0;
+    var lum = d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114;
+    var minCh = Math.min(d[p], d[p + 1], d[p + 2]);
+    rawGray[i] = (lum * 0.55 + minCh * 0.45) | 0;
   }
 
   var gray = new Uint8Array(w * h);
@@ -1450,7 +1454,7 @@ function decode36WithHomography(workCanvas, bin, quad) {
   var gridW = ((quad.tr.x - quad.tl.x) + (quad.br.x - quad.bl.x)) * 0.5;
   var gridH = ((quad.bl.y - quad.tl.y) + (quad.br.y - quad.tr.y)) * 0.5;
   var sampleR = Math.max(4, Math.round(Math.min(gridW / 48, gridH / 25)));
-  var snapRange = Math.max(1, Math.round(sampleR * 0.5));
+  var snapRange = Math.max(2, Math.round(sampleR * 0.65));
 
   var answers = Array(MAX_Q).fill('');
   var alerts = [];
@@ -1494,12 +1498,12 @@ function decode36WithHomography(workCanvas, bin, quad) {
       var sorted = scores.slice().sort(function(a, b) { return b.ratio - a.ratio; });
       var best = sorted[0], second = sorted[1];
       var chosen = 'BRANCO';
-      if (best.ratio >= 0.46 && (best.ratio - second.ratio) >= 0.13) {
+      if (best.ratio >= 0.42 && (best.ratio - second.ratio) >= 0.12) {
         chosen = best.opt;
-      } else if (best.ratio >= 0.46 && second.ratio >= 0.42) {
+      } else if (best.ratio >= 0.44 && second.ratio >= 0.40) {
         chosen = 'DUPLA';
         alerts.push('Q' + pad2(qIdx + 1) + ' (Dupla?)');
-      } else if (best.ratio >= 0.37 && (best.ratio - second.ratio) >= 0.11) {
+      } else if (best.ratio >= 0.33 && (best.ratio - second.ratio) >= 0.10) {
         chosen = best.opt;
         alerts.push('Q' + pad2(qIdx + 1) + ' (Fraca)');
       }
