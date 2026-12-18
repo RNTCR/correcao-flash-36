@@ -552,6 +552,65 @@
         <table class="data-table" id="triItemsTable"></table>
       </div>
     </div>
+
+    <!-- ==================== SEÇÃO SISU (GENÉRICA - sisu_base.json) ==================== -->
+    <div class="card card-accent" id="sisuCard" style="margin-top:12px;">
+      <div class="eyebrow">PROJEÇÃO DIAGNÓSTICA • SISU (AMPLA CONCORRÊNCIA)</div>
+      <div class="card-header">
+        <h2 class="card-title">Comparador SISU</h2>
+        <span class="disc-tag" id="sisuStatusBadge">Aguardando base</span>
+      </div>
+      <p class="card-desc">Cruza a nota ENEM estimada pela <strong>TRI</strong> (selecionando quais blocos entram no cálculo) com as notas de corte da base <code>sisu_base.json</code>. <em>Trata-se de uma projeção diagnóstica relativa à turma.</em></p>
+
+      <div style="background:#f9fafb;border:1px solid var(--pink-border);border-radius:10px;padding:10px;margin-bottom:10px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--gray-dark);margin-bottom:6px;">1. Mapeamento das Disciplinas para o SISU:</div>
+        <div id="sisuAreaMapGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+      </div>
+
+      <div style="background:#f9fafb;border:1px solid var(--pink-border);border-radius:10px;padding:10px;margin-bottom:10px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--gray-dark);margin-bottom:6px;">2. Base de Notas de Corte (<code>sisu_base.json</code>):</div>
+        <div class="grid-2" style="gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="loadSisuFromServer()">Carregar do GitHub Pages</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="triggerFile('sisuCsvInput')">Importar CSV / JSON</button>
+        </div>
+        <input type="file" id="sisuCsvInput" accept=".json,.csv,application/json,text/csv" style="display:none" onchange="handleSisuFileImport(event)">
+        <div class="msg-box" id="sisuLoadMsg" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="grid-2" style="gap:8px;margin-bottom:8px;">
+        <div>
+          <label class="field-label" for="sisuStudentSelect">Estudante (TRI):</label>
+          <select id="sisuStudentSelect" onchange="renderSisuResults()"></select>
+        </div>
+        <div>
+          <label class="field-label" for="sisuUfSelect">Filtrar Estado (UF):</label>
+          <select id="sisuUfSelect" onchange="renderSisuResults()">
+            <option value="SC">SC (Santa Catarina)</option>
+            <option value="PR">PR (Paraná)</option>
+            <option value="RS">RS (Rio Grande do Sul)</option>
+            <option value="ALL">Todos os Estados</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label class="field-label" for="sisuSearchInput">Buscar curso ou universidade (ex.: Medicina, UFSC, Engenharia):</label>
+        <input type="text" id="sisuSearchInput" placeholder="Digite para filtrar..." oninput="renderSisuResults()">
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span id="sisuStudentScorePill" class="grade-pill max" style="font-size:12px;">Nota SISU: —</span>
+        <span id="sisuMatchCount" style="font-size:11.5px;color:var(--muted);font-weight:700;">0 cursos</span>
+      </div>
+
+      <div id="sisuDistortionWarn" class="msg-box msg-info" style="display:none;background:#fffbeb;border-color:#fcd34d;color:#92400e;margin-bottom:8px;"></div>
+      <div style="overflow-x:auto;max-height:380px;overflow-y:auto;border:1px solid var(--pink-border);border-radius:10px;">
+        <table class="data-table" id="sisuResultsTable">
+          <tr><td style="text-align:center;color:var(--muted);padding:14px;">Clique em <strong>Calcular Simulação TRI</strong> acima e carregue a base <code>sisu_base.json</code> (ou importe um CSV/JSON) para ver os cursos.</td></tr>
+        </table>
+      </div>
+    </div>
+
   </section>
 
   <!-- ==================== ABA 4: DETECTOR DE COLA (SIMILARIDADE) ==================== -->
@@ -723,11 +782,11 @@ var PRESET_4_AREAS = [
 
 // Coordenadas normalizadas calibradas para o cartão 3 colunas x 12 linhas delimitado pelas 4 âncoras
 var COL_X_3BLOCKS = [
-  [0.1113, 0.1595, 0.2068, 0.2551, 0.3036],
-  [0.4474, 0.4945, 0.5429, 0.5899, 0.6383],
-  [0.7820, 0.8292, 0.8776, 0.9260, 0.9733]
+  [0.1097, 0.1578, 0.2059, 0.2540, 0.3021],
+  [0.4450, 0.4932, 0.5413, 0.5894, 0.6375],
+  [0.7804, 0.8285, 0.8767, 0.9248, 0.9729]
 ];
-var ROW_Y_12 = [0.0962, 0.1746, 0.2531, 0.3301, 0.4081, 0.4865, 0.5652, 0.6434, 0.7218, 0.8005, 0.8777, 0.9562];
+var ROW_Y_12 = [0.0940, 0.1725, 0.2510, 0.3294, 0.4079, 0.4864, 0.5649, 0.6434, 0.7218, 0.8003, 0.8788, 0.9573];
 
 var state = {
   classTitle: '1º Simulado ENEM — 3ª Série EM',
@@ -1916,6 +1975,7 @@ function refreshAllViews() {
   document.getElementById('statMax').textContent = maxHits + '/' + totalQ;
   document.getElementById('statGraded').textContent = gradedCount + '/' + state.students.length;
   document.getElementById('studentsResultsList').innerHTML = listHtml;
+  renderSisuResults();
 
   var thermoEl = document.getElementById('thermometerList');
   if (gradedCount === 0 || totalQ === 0) {
@@ -2130,6 +2190,311 @@ function runTRI() {
   document.getElementById('triItemsTable').innerHTML = iHtml;
   document.getElementById('triItemsCard').style.display = 'block';
   showMsg('triMsg', 'Simulação TRI 3PL concluída para ' + scores.length + ' estudantes.', 'ok');
+  renderSisuResults();
+}
+
+
+// ==================== MÓDULO SISU (GENÉRICO - sisu_base.json) ====================
+var sisuData = {
+  edicao: '',
+  loaded: false,
+  records: [] // [sigla, municipio, uf, curso, grau, turno, vagas, nota]
+};
+
+function guessSisuArea(code, name) {
+  var c = (code || '').toUpperCase();
+  var n = (name || '').toLowerCase();
+  if (c === 'MAT' || n.indexOf('matem') !== -1) return 'MAT';
+  if (c === 'BIO' || c === 'FIS' || c === 'QUI' || c === 'NAT' || n.indexOf('natureza') !== -1 || n.indexOf('biolog') !== -1 || n.indexOf('físic') !== -1 || n.indexOf('fisic') !== -1 || n.indexOf('quím') !== -1 || n.indexOf('quim') !== -1) return 'CN';
+  if (c === 'HIS' || c === 'GEO' || c === 'FIL' || c === 'SOC' || c === 'HUM' || n.indexOf('human') !== -1 || n.indexOf('hist') !== -1 || n.indexOf('geog') !== -1) return 'CH';
+  if (c === 'POR' || c === 'LIT' || c === 'EST' || c === 'ART' || c === 'LIN' || c === 'ING' || c === 'ESP' || n.indexOf('linguag') !== -1 || n.indexOf('portug') !== -1) return 'LC';
+  return 'CN';
+}
+
+function getSisuAreaMap() {
+  if (!Array.isArray(state.sisuAreaMap)) state.sisuAreaMap = [];
+  while (state.sisuAreaMap.length < state.disciplines.length) {
+    var idx = state.sisuAreaMap.length;
+    var d = state.disciplines[idx];
+    state.sisuAreaMap.push(guessSisuArea(d.code, d.name));
+  }
+  if (state.sisuAreaMap.length > state.disciplines.length) {
+    state.sisuAreaMap = state.sisuAreaMap.slice(0, state.disciplines.length);
+  }
+  return state.sisuAreaMap;
+}
+
+function renderSisuAreaMap() {
+  var grid = document.getElementById('sisuAreaMapGrid');
+  if (!grid) return;
+  var blocks = getComputedBlocks();
+  var map = getSisuAreaMap();
+  var html = '';
+  for (var i = 0; i < blocks.length; i++) {
+    var b = blocks[i];
+    if (b.count <= 0) continue;
+    var val = map[i] || 'CN';
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:4px 6px;">'
+      + '<span style="font-size:11px;font-weight:800;color:var(--gray-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.code + ' <small style="color:var(--muted);">(' + b.count + 'Q)</small></span>'
+      + '<select style="width:auto;padding:3px 5px;font-size:10.5px;border-radius:6px;" onchange="updateSisuAreaMap(' + i + ',this.value)">'
+      + '<option value="CN"' + (val === 'CN' ? ' selected' : '') + '>CN</option>'
+      + '<option value="MAT"' + (val === 'MAT' ? ' selected' : '') + '>MAT</option>'
+      + '<option value="CH"' + (val === 'CH' ? ' selected' : '') + '>CH</option>'
+      + '<option value="LC"' + (val === 'LC' ? ' selected' : '') + '>LC</option>'
+      + '<option value="IGNORE"' + (val === 'IGNORE' ? ' selected' : '') + '>Ignorar</option>'
+      + '</select></div>';
+  }
+  grid.innerHTML = html || '<span style="font-size:11.5px;color:var(--muted);">Configure disciplinas na aba Config.</span>';
+}
+
+function updateSisuAreaMap(idx, val) {
+  var map = getSisuAreaMap();
+  map[idx] = val;
+  state.sisuAreaMap = map;
+  saveState();
+  renderSisuResults();
+}
+
+function computeSisuTriScoresForStudent(studentIdx) {
+  var blocks = getComputedBlocks();
+  var map = getSisuAreaMap();
+  var activeQIndices = [];
+  var activeAreas = [];
+
+  for (var b = 0; b < blocks.length; b++) {
+    var blk = blocks[b];
+    if (blk.count <= 0) continue;
+    var area = map[b] || 'CN';
+    if (area === 'IGNORE') continue;
+    if (activeAreas.indexOf(area) === -1) activeAreas.push(area);
+    for (var q = blk.start; q <= blk.end; q++) activeQIndices.push(q);
+  }
+  if (activeQIndices.length === 0) return null;
+
+  var activeStudents = state.students.map(function(st, idx) {
+    return { idx: idx, st: st, res: calcSimulado(st) };
+  }).filter(function(item) { return item.res.hasAny; });
+
+  if (activeStudents.length < 2) return null;
+  var target = activeStudents.find(function(x) { return x.idx === studentIdx; });
+  if (!target) return null;
+
+  var N = activeStudents.length;
+  var numQ = activeQIndices.length;
+  var cParam = 0.20, D = 1.7;
+  var sorted = activeStudents.slice().sort(function(a, b) { return b.res.totalHits - a.res.totalHits; });
+  var kGroup = Math.max(1, Math.floor(N * 0.35));
+
+  var items = [];
+  for (var idxJ = 0; idxJ < numQ; idxJ++) {
+    var j = activeQIndices[idxJ];
+    var hitsAll = 0;
+    for (var i = 0; i < N; i++) if (activeStudents[i].res.itemCorrect[j]) hitsAll++;
+    var pAll = Math.min(0.95, Math.max(0.22, hitsAll / N));
+    var pStar = Math.min(0.94, Math.max(0.06, (pAll - cParam) / (1 - cParam)));
+    var bVal = Math.max(-2.5, Math.min(2.5, -Math.log(pStar / (1 - pStar)) / D));
+    var topH = 0, botH = 0;
+    for (var t = 0; t < kGroup; t++) {
+      if (sorted[t].res.itemCorrect[j]) topH++;
+      if (sorted[N - 1 - t].res.itemCorrect[j]) botH++;
+    }
+    var aVal = Math.max(0.65, Math.min(2.2, 0.85 + ((topH - botH) / kGroup) * 1.35));
+    items.push({ a: aVal, b: bVal });
+  }
+
+  var num = 0, den = 0;
+  var uVec = activeQIndices.map(function(qi) { return target.res.itemCorrect[qi]; });
+  for (var qg = -35; qg <= 35; qg++) {
+    var theta = qg * 0.1;
+    var lik = Math.exp(-0.5 * theta * theta);
+    for (var it = 0; it < numQ; it++) {
+      var P = cParam + (1 - cParam) / (1 + Math.exp(-D * items[it].a * (theta - items[it].b)));
+      lik *= uVec[it] ? P : (1 - P);
+    }
+    num += theta * lik;
+    den += lik;
+  }
+  var thetaHat = den > 0 ? (num / den) : 0;
+  return {
+    enem: Math.round(500 + 100 * thetaHat),
+    qCount: numQ,
+    areas: activeAreas
+  };
+}
+
+function loadSisuFromServer() {
+  showMsg('sisuLoadMsg', 'Carregando <code>./sisu_base.json</code>...', 'info');
+  fetch('./sisu_base.json')
+    .then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function(data) {
+      if (!data || !Array.isArray(data.dados)) throw new Error('Formato inválido');
+      sisuData.edicao = data.edicao ? String(data.edicao) : '';
+      sisuData.records = data.dados;
+      sisuData.loaded = true;
+      var badgeTxt = sisuData.edicao ? ('SISU ' + sisuData.edicao + ' (' + sisuData.records.length + ')') : ('Base SISU (' + sisuData.records.length + ')');
+      document.getElementById('sisuStatusBadge').textContent = badgeTxt;
+      showMsg('sisuLoadMsg', 'Base <strong>sisu_base.json</strong> carregada com <strong>' + sisuData.records.length + ' ofertas</strong> (Ampla Concorrência).', 'ok');
+      renderSisuResults();
+    })
+    .catch(function(err) {
+      showMsg('sisuLoadMsg', '⚠️ Não foi possível carregar <code>sisu_base.json</code> automaticamente (' + err.message + '). Verifique se o arquivo está na mesma pasta do app ou use <strong>Importar CSV / JSON</strong>.', 'err');
+    });
+}
+
+function handleSisuFileImport(evt) {
+  var file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var txt = e.target.result;
+    try {
+      if (file.name.toLowerCase().endsWith('.json')) {
+        var data = JSON.parse(txt);
+        var arr = Array.isArray(data) ? data : (data.dados || []);
+        sisuData.edicao = data.edicao ? String(data.edicao) : '';
+        sisuData.records = arr;
+      } else {
+        var lines = txt.split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) throw new Error('CSV vazio');
+        var sep = lines[0].indexOf(';') !== -1 ? ';' : ',';
+        var hdr = lines[0].split(sep).map(function(h) { return h.trim().toUpperCase().replace(/"/g, ''); });
+        var idxSigla = hdr.findIndex(function(h) { return h.indexOf('SG_IES') !== -1 || h.indexOf('SIGLA') !== -1; });
+        var idxMun = hdr.findIndex(function(h) { return h.indexOf('MUNICIPIO') !== -1; });
+        var idxUf = hdr.findIndex(function(h) { return h === 'SG_UF_CAMPUS' || h === 'UF'; });
+        var idxCurso = hdr.findIndex(function(h) { return h.indexOf('NO_CURSO') !== -1 || h.indexOf('CURSO') !== -1; });
+        var idxGrau = hdr.findIndex(function(h) { return h.indexOf('GRAU') !== -1; });
+        var idxTurno = hdr.findIndex(function(h) { return h.indexOf('TURNO') !== -1; });
+        var idxVagas = hdr.findIndex(function(h) { return h.indexOf('VAGA') !== -1; });
+        var idxNota = hdr.findIndex(function(h) { return h.indexOf('NOTACORTE') !== -1 || h.indexOf('NOTA_AC') !== -1 || h.indexOf('NOTA') !== -1; });
+        var idxMod = hdr.findIndex(function(h) { return h === 'TIPO_CONCORRENCIA'; });
+
+        var recs = [];
+        for (var i = 1; i < lines.length; i++) {
+          var cols = lines[i].split(sep).map(function(c) { return c.trim().replace(/^"|"$/g, ''); });
+          if (idxMod !== -1 && cols[idxMod] && cols[idxMod] !== 'AC') continue;
+          var nota = parseFloat((cols[idxNota] || '0').replace(',', '.'));
+          if (!nota || nota <= 0) continue;
+          recs.push([
+            cols[idxSigla] || '',
+            cols[idxMun] || '',
+            cols[idxUf] || '',
+            cols[idxCurso] || '',
+            cols[idxGrau] || '',
+            cols[idxTurno] || '',
+            parseInt(cols[idxVagas], 10) || 0,
+            nota
+          ]);
+        }
+        sisuData.edicao = '';
+        sisuData.records = recs;
+      }
+      sisuData.loaded = true;
+      var badgeTxt = sisuData.edicao ? ('SISU ' + sisuData.edicao + ' (' + sisuData.records.length + ')') : ('Base SISU (' + sisuData.records.length + ')');
+      document.getElementById('sisuStatusBadge').textContent = badgeTxt;
+      showMsg('sisuLoadMsg', 'Arquivo <strong>' + file.name + '</strong> importado com <strong>' + sisuData.records.length + ' ofertas</strong>!', 'ok');
+      renderSisuResults();
+    } catch (err) {
+      showMsg('sisuLoadMsg', '⚠️ Erro ao ler arquivo: ' + err.message, 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function populateSisuStudentSelect() {
+  var sel = document.getElementById('sisuStudentSelect');
+  if (!sel) return;
+  var prev = sel.value;
+  sel.innerHTML = state.students.map(function(st, i) {
+    return '<option value="' + i + '">' + st.name + '</option>';
+  }).join('');
+  if (prev && parseInt(prev, 10) < state.students.length) sel.value = prev;
+}
+
+function renderSisuResults() {
+  renderSisuAreaMap();
+  populateSisuStudentSelect();
+  var tbl = document.getElementById('sisuResultsTable');
+  var pill = document.getElementById('sisuStudentScorePill');
+  var countEl = document.getElementById('sisuMatchCount');
+  if (!tbl) return;
+
+  var stIdx = parseInt(document.getElementById('sisuStudentSelect').value, 10) || 0;
+  var scoreObj = computeSisuTriScoresForStudent(stIdx);
+  var studentScore = scoreObj ? scoreObj.enem : null;
+  var areasLabel = scoreObj && scoreObj.areas.length ? scoreObj.areas.join('+') : 'Áreas Ativas';
+  pill.textContent = scoreObj
+    ? ('Nota ' + areasLabel + ' (' + scoreObj.qCount + 'Q): ' + scoreObj.enem)
+    : 'Nota SISU: —';
+
+  var warnEl = document.getElementById('sisuDistortionWarn');
+  if (warnEl) {
+    var hasCHorLC = scoreObj && (scoreObj.areas.indexOf('CH') !== -1 || scoreObj.areas.indexOf('LC') !== -1);
+    var hasCNorMAT = scoreObj && (scoreObj.areas.indexOf('CN') !== -1 || scoreObj.areas.indexOf('MAT') !== -1);
+    if (hasCHorLC && !hasCNorMAT) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML = '⚠️ <strong>Aviso de projeção:</strong> usando apenas <strong>' + areasLabel + '</strong>. Como o desempenho em Humanas e Linguagens costuma ser maior do que em Matemática e Natureza, esta estimativa pode <strong>superestimar</strong> a média final.';
+    } else {
+      warnEl.style.display = 'none';
+    }
+  }
+
+  if (!sisuData.loaded || sisuData.records.length === 0) {
+    countEl.textContent = '0 cursos';
+    return;
+  }
+
+  var uf = document.getElementById('sisuUfSelect').value;
+  var q = (document.getElementById('sisuSearchInput').value || '').trim().toLowerCase();
+
+  var filtered = sisuData.records.filter(function(r) {
+    if (uf !== 'ALL' && r[2] !== uf) return false;
+    if (q) {
+      var hay = (r[0] + ' ' + r[1] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5]).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+
+  if (studentScore !== null) {
+    filtered.sort(function(a, b) {
+      var passA = studentScore >= a[7] ? 0 : 1;
+      var passB = studentScore >= b[7] ? 0 : 1;
+      if (passA !== passB) return passA - passB;
+      return b[7] - a[7];
+    });
+  } else {
+    filtered.sort(function(a, b) { return b[7] - a[7]; });
+  }
+
+  countEl.textContent = filtered.length + ' oferta(s)';
+  var showMax = Math.min(80, filtered.length);
+  var html = '<tr><th>IES / Local</th><th>Curso</th><th>Corte</th><th>Status</th></tr>';
+  for (var i = 0; i < showMax; i++) {
+    var r = filtered[i];
+    var cutoff = r[7];
+    var statusHtml = '—';
+    if (studentScore !== null) {
+      var diff = studentScore - cutoff;
+      if (diff >= 0) {
+        statusHtml = '<span class="grade-pill pass">Passaria (+' + diff.toFixed(1).replace('.', ',') + ')</span>';
+      } else {
+        statusHtml = '<span class="grade-pill fail">' + diff.toFixed(1).replace('.', ',') + ' pts</span>';
+      }
+    }
+    html += '<tr>'
+      + '<td><strong>' + r[0] + '</strong><br><small style="color:var(--muted);">' + r[1] + '/' + r[2] + '</small></td>'
+      + '<td><strong>' + r[3] + '</strong><br><small style="color:var(--muted);">' + r[4] + ' • ' + r[5] + '</small></td>'
+      + '<td><strong>' + cutoff.toFixed(2).replace('.', ',') + '</strong></td>'
+      + '<td>' + statusHtml + '</td>'
+      + '</tr>';
+  }
+  if (filtered.length > showMax) {
+    html += '<tr><td colspan="4" style="text-align:center;color:var(--muted);font-size:11px;">Exibindo os primeiros ' + showMax + ' de ' + filtered.length + ' resultados. Refine a busca acima.</td></tr>';
+  }
+  tbl.innerHTML = html;
 }
 
 // ==================== DETECTOR DE POSSÍVEL COLA (SIMILARIDADE N x N) ====================
